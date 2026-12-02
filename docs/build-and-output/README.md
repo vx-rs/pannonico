@@ -12,4 +12,6 @@ files:
 7. [Site output and promotion](site-output.md)
 8. [Sitemap generation](sitemap.md)
 
+The default build verifies staged output before promotion. For a disposable directory, `build --nitro` writes in place and can leave partial files if interrupted.
+
 For commands and process behavior, use the [CLI reference](../reference/cli.md).

@@ -6,6 +6,8 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
+- **CLI** Add `pannonico build --nitro` for direct publication of unsigned sites into a dedicated output directory on native and WASI. It warns before writing because interruption can leave incomplete output. Ordinary builds and watch retain staged publication.
+
 ## 0.8.0
 
 ### CLI

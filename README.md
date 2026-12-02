@@ -23,6 +23,8 @@ Pannonico includes bounded concurrency controls and benchmark infrastructure.
 Representative public benchmark results have not yet been published, so this
 repository makes no speed claim.
 
+The development version adds `pannonico build --nitro` for disposable output. An interrupted build can leave missing or malformed files. The default build stages and verifies the site before replacement. [Build modes and recovery](docs/build-and-output/site-output.md)
+
 ## Install
 
 Install the latest Pannonico Free CLI with Node.js 24 or newer:

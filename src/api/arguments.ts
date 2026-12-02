@@ -22,6 +22,7 @@ export const BUILD_FLAGS: readonly (readonly [keyof BuildOptions, string])[] = [
   ['htmlValidation', 'html-validation'],
   ['maxOutputWorkers', 'max-output-workers'],
   ['jobs', 'jobs'],
+  ['nitro', 'nitro'],
   ['dryRun', 'dry-run'],
   ['reportJson', 'report-json'],
   ['quiet', 'quiet'],

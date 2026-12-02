@@ -120,6 +120,7 @@ const PATH_OPTIONS = new Set([
   '--report-json',
 ])
 const BUILD_FLAGS = new Set([
+  '--nitro',
   '--beautify',
   '--dry-run',
   '--minify',

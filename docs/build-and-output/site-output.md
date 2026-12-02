@@ -15,6 +15,25 @@ inside one, or otherwise overlap it. `PATH_CHILD_PROJECT_OVERLAP` leaves the
 existing output untouched and prevents staging, remote fetches, and managed
 frontend commands.
 
+## Direct writes with `--nitro`
+
+Use `pannonico build --nitro --out preview-output .` for a disposable preview
+or a CI artifact that readers will see only after a successful build. Use the
+ordinary staged build for a directory already serving a site.
+
+Nitro validates the output plan and reads copied inputs before touching the
+destination. It reuses existing route directories, removes obsolete entries,
+and writes every planned file directly. It skips the rollback backup, per-file
+disk sync, and final readback. Readers can see an incomplete tree even during
+a successful build. After a failed or interrupted write, fix the cause and run
+the full build again before serving or deploying that directory.
+
+The CLI warns on stderr before direct publication, including with `--quiet`.
+A dry run writes no site files. Signed Pro builds use verified staging, and
+ad hoc output into the project root keeps its no-clobber rules. The option
+applies to one build in Free or Pro on native and WASI. Watch uses staged
+publication so it can keep serving the last successful output.
+
 ## Complete output plan
 
 Generated pages, ordinary copied files, Vite output artifacts, and generated
@@ -53,8 +72,8 @@ entries are preserved and reported. Existing project entries are never
 truncated, renamed, or deleted.
 
 Because the project directory itself cannot be atomically replaced, several
-additive files do not become visible as one transaction. Ordinary output
-directories continue to use the complete-tree staging and atomic promotion
+additive files do not become visible as one transaction. By default, dedicated output
+directories use the complete-tree staging and atomic promotion
 described below. See
 [`minimal-builds-and-data.md`](minimal-builds-and-data.md) for destination
 prompting and eligibility.

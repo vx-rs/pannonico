@@ -350,7 +350,13 @@ test('Expect the WASI host to forward build feature flags to the selected editio
   const project = join(root, 'site')
   mkdirSync(project)
   try {
-    for (const flag of ['--beautify', '--minify']) {
+    for (const flag of [
+      '--beautify',
+      '--minify',
+      '--nitro',
+      '--nitro=true',
+      '--nitro=false',
+    ]) {
       const invocation = await prepareWasiInvocation(['build', flag, project], {
         environment: {},
       })

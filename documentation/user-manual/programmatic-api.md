@@ -81,6 +81,8 @@ configuration, paths, and capability availability.
 - `defaultLayout`, `defaultLanguage`: CLI string overrides.
 - `htmlValidation`: `off`, `warn`, or `error`.
 - `maxOutputWorkers`, `jobs`: publication and rendering worker settings.
+- `nitro`: pass `--nitro` for direct writes into a dedicated unsigned output directory. An interrupted build can leave missing or malformed files. Read the warning from `result.stderr`.
+
 - `dryRun`, `quiet`, `verbose`, `noColor`, `beautify`, `minify`, `help`: booleans.
 - `reportJson`: destination for the existing schema-v1 report file.
 
@@ -129,7 +131,7 @@ exists; asynchronous startup failures reject completion. Neither a returned hand
 ready. Watch inherits stdout/stderr and ignores stdin.
 
 `WatchOptions` includes the applicable build options and adds `host`, `port`,
-and `open`. It excludes `dryRun`, `data`, and `dataUrls` because the binary
+and `open`. It excludes `nitro`, `dryRun`, `data`, and `dataUrls` because the binary
 rejects those in watch. Its positional root must be a directory. Configuration
 rules, including remote-data restrictions, remain binary-owned.
 

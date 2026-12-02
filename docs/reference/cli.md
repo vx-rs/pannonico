@@ -92,7 +92,13 @@ available capability names shown by `pannonico capabilities`.
 
 - **`--max-output-workers COUNT`**
 
-  Lower the staged-file publication worker limit.
+  Lower the publication worker limit.
+
+- **`--nitro`**
+
+  Write unsigned site output directly into a dedicated directory. A warning
+  goes to stderr before publication, even with `--quiet`. An interruption can
+  leave files missing or malformed. Rerun the build before deploying.
 
 - **`--dry-run`**
 
@@ -177,7 +183,7 @@ build. Each phase line is written when that phase starts. A managed Vite
 command writes its own output between Pannonico's frontend phase lines.
 That child process owns its own color and formatting policy.
 
-During publication, Pannonico prints one row after each file has
+During default staged publication, Pannonico prints one row after each file has
 been written, synced, and closed in the private staging tree. It does not print
 standalone directory rows. Each row uses the final output path and its
 decimal size in `B`, `KB`, or `MB`. When image optimization produces a smaller
@@ -296,7 +302,7 @@ discovery surfaces.
 
 The `watch` command provides Integrated development mode: automatic Pannonico
 rebuilds, a preview server, live browser reload, and a managed configured Vite
-development server. `watch` accepts the normal project build flags except `--dry-run`, `--data`,
+development server. `watch` accepts the normal project build flags except `--nitro`, `--dry-run`, `--data`,
 and `--data-url`, plus `--host`
 (default `127.0.0.1`), `--port` (default `3000`), and `--open`. It builds once,
 then polls and coalesces project changes. Rebuilds never overlap. A source

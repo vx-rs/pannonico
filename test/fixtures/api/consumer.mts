@@ -169,6 +169,26 @@ try {
   )
   assert.equal(report.schemaVersion, 1)
   assert.equal(report.success, true)
+  // Rebuild an existing destination through the installed native and WASI launchers.
+  const pagePath = path.join(root, 'output', 'index.html')
+  const expected = await readFile(pagePath)
+  const stalePath = path.join(root, 'output', 'removed.html')
+  await writeFile(stalePath, 'old route')
+  const direct = await build({ ...options, nitro: true }, execution)
+  assert.match(direct.stderr, /--nitro/)
+  assert.deepEqual(await readFile(pagePath), expected)
+  await assert.rejects(access(stalePath), { code: 'ENOENT' })
+  // A fresh Nitro destination also needs to create its ancestors and route directories.
+  await mkdir(path.join(root, 'pages', 'guide'))
+  await copyFile(
+    path.join(root, 'pages', 'index.html'),
+    path.join(root, 'pages', 'guide', 'index.html'),
+  )
+  await build({ ...options, out: 'fresh/site', nitro: true }, execution)
+  assert.deepEqual(
+    await readFile(path.join(root, 'fresh', 'site', 'guide', 'index.html')),
+    expected,
+  )
   await build({ ...options, out: 'dry-output', dryRun: true }, execution)
   await assert.rejects(access(path.join(root, 'dry-output')))
   assert.equal(
