@@ -6,13 +6,17 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
-- **CLI** Skip HTML tokenization when the source cannot contain a
+## 0.8.1
+
+### CLI
+
+- Skip HTML tokenization when the source cannot contain a
   `pannonico-verbatim` wrapper. Reuse the Markdown parser that identifies
   inline and block code across pages.
-- **CLI** Keep only the template parse trees needed for rendering and release
+- Keep only the template parse trees needed for rendering and release
   page and template data before publishing the site. Staged builds also
   allocate less memory when preparing directories and verifying output files.
-- **CLI** Add `pannonico build --nitro` and the Node.js build option
+- Add `pannonico build --nitro` and the Node.js build option
   `nitro: true` for unsigned sites with a dedicated output directory on native
   and WASI. Nitro reuses existing route directories and writes files in place.
   It warns before writing because an interrupted build can leave incomplete
