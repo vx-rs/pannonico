@@ -235,6 +235,7 @@ export const createLauncherManifest = (
     },
   }
   if (distribution === 'public') {
+    manifest.keywords = source.keywords
     manifest.bugs = { ...PUBLIC_METADATA.bugs }
     manifest.homepage = PUBLIC_METADATA.homepage
     manifest.publishConfig = {

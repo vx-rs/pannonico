@@ -49,6 +49,7 @@ export type PackageDistribution = 'development' | 'public'
 
 /** Maintainer package metadata allowed to influence generated manifests. */
 export interface SourcePackageMetadata {
+  keywords: string[]
   author?: unknown
   engines?: unknown
   license?: unknown
@@ -72,6 +73,7 @@ export interface ArtifactMemberIdentity {
 
 /** Generated launcher manifest shared by package construction and verification. */
 export interface LauncherPackageManifest {
+  keywords?: string[]
   author: string
   bin: { pannonico: string }
   bugs?: { url: string }

@@ -3,6 +3,15 @@
   "version": "0.9.0",
   "private": true,
   "description": "TypeScript source and tooling for the Pannonico npm package",
+  "keywords": [
+    "static-site-generator",
+    "static-site-generation",
+    "ssg",
+    "vite",
+    "frontend",
+    "markdown",
+    "go-templates"
+  ],
   "license": "(PolyForm-Noncommercial-1.0.0 OR PolyForm-Small-Business-1.0.0)",
   "author": "Vladimir Jovanovic",
   "bin": {

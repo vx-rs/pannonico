@@ -54,6 +54,9 @@ if (TEST_TARGET === undefined)
 test('Expect package metadata to generate the unscoped launcher with bundled WASI and six optional native versions when evaluating installed-package contracts', () => {
   const manifest = createLauncherManifest(SOURCE, PRODUCT, 'public')
   assert.equal(manifest.name, 'pannonico')
+  assert.deepEqual(manifest.keywords, SOURCE.keywords)
+  assert.ok(manifest.keywords?.includes('static-site-generator'))
+  assert.ok(manifest.keywords?.includes('vite'))
   assert.equal(manifest.version, PRODUCT.productVersion)
   assert.equal(manifest.private, undefined)
   assert.equal(

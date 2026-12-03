@@ -49,6 +49,7 @@ const LAUNCHER_DECLARED_FILES = [
 // Types
 // -----------------------------------------------------------------------------
 interface GeneratedMetadataCandidate {
+  keywords?: unknown
   main?: unknown
   types?: unknown
   exports?: unknown
@@ -358,6 +359,16 @@ const validateGeneratedMetadata = (
           'exports',
         ]
       : ['cpu', 'os']
+  const metadata = metadataValue as GeneratedMetadataCandidate
+  // Earlier public launcher tarballs omit the optional npm search keywords.
+  if (
+    record.role === 'launcher' &&
+    set.distribution === 'public' &&
+    Array.isArray(metadata?.keywords) &&
+    metadata.keywords.every(keyword => typeof keyword === 'string')
+  ) {
+    roleKeys.push('keywords')
+  }
   assertExactKeys(
     metadataValue,
     [
@@ -373,7 +384,6 @@ const validateGeneratedMetadata = (
     ],
     `${record.name} generated metadata`,
   )
-  const metadata = metadataValue as GeneratedMetadataCandidate
   if (
     metadata.author !== 'Vladimir Jovanovic' ||
     metadata.license !==
