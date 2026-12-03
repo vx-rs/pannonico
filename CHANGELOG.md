@@ -6,7 +6,20 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
-- **CLI** Add `pannonico build --nitro` for direct publication of unsigned sites into a dedicated output directory on native and WASI. It warns before writing because interruption can leave incomplete output. Ordinary builds and watch retain staged publication.
+- **CLI** Skip HTML tokenization when the source cannot contain a
+  `pannonico-verbatim` wrapper. Reuse the Markdown parser that identifies
+  inline and block code across pages.
+- **CLI** Keep only the template parse trees needed for rendering and release
+  page and template data before publishing the site. Staged builds also
+  allocate less memory when preparing directories and verifying output files.
+- **CLI** Add `pannonico build --nitro` and the Node.js build option
+  `nitro: true` for unsigned sites with a dedicated output directory on native
+  and WASI. Nitro reuses existing route directories and writes files in place.
+  It warns before writing because an interrupted build can leave incomplete
+  output. Ordinary builds and watch retain staged publication.
+  In the December 3 native Free benchmark on WSL2 (Ryzen 9 9950X), rebuilding
+  10,000 Markdown pages with per-page JSON took a median of 7.86 s with the
+  standard build and 2.29 s with Nitro over three measured runs.
 
 ## 0.8.0
 
