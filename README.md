@@ -19,11 +19,10 @@ In Pannonico Free, native `pannonico watch` serves a local preview and reloads
 the browser when output changes. It can also start the site's Vite dev server.
 Free builds support `--beautify` and `--minify` on native and WASI.
 
-Pannonico includes bounded concurrency controls and benchmark infrastructure.
-Representative public benchmark results have not yet been published, so this
-repository makes no speed claim.
+For elapsed time and peak memory on 10,000-page sites, see the
+[benchmark results].
 
-The development version adds `pannonico build --nitro` for disposable output. An interrupted build can leave missing or malformed files. The default build stages and verifies the site before replacement. [Build modes and recovery](docs/build-and-output/site-output.md)
+Use `pannonico build --nitro` for disposable output. An interrupted build can leave missing or malformed files. The default build stages and verifies the site before replacement. [Build modes and recovery]
 
 ## Install
 
@@ -124,3 +123,6 @@ npm run check
 ```
 
 See the [maintainer workflow](documentation/maintainers/workflow/README.md).
+
+[benchmark results]: documentation/npm-readme.md#benchmark-results
+[Build modes and recovery]: docs/build-and-output/site-output.md

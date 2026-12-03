@@ -37,7 +37,7 @@ Rebuilds update a previously built site with a changed page, a new route, and a
 removed route. Hugo ran with `--cleanDestinationDir` to remove stale output.
 
 Standard Pannonico stages and verifies the site before replacing the previous
-output. The development build adds `pannonico build --nitro` for disposable
+output. Use `pannonico build --nitro` for disposable
 output, such as a CI artifact. Nitro reuses route directories and writes files
 in place. An interrupted build can leave partial files. Deploy that directory
 only after the build succeeds.
