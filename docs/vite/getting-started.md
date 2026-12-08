@@ -14,22 +14,27 @@ TypeScript and SCSS project without requiring a separate example checkout.
 
 ## Fast path
 
-Create the complete locked TypeScript and SCSS starter:
+The Vite starter includes TypeScript and SCSS sources, Vite configuration,
+and a `package.json` with the frontend scripts. It also writes the lockfile.
+Create a site and install its dependencies:
 
 ```sh
 pannonico scaffold --vite my-site
 cd my-site
+npm ci
 ```
 
-Pannonico selects the generated configuration from the running binary:
+With native Free or Pro, run `pannonico watch .` to start the site preview and
+Vite together. When you’re ready to publish, run `pannonico build .` to build
+the pages and frontend assets into `dist/`. The Pro starter also enables Rich
+Markdown.
 
-- Both native editions create managed production and coordinated Vite development
-  configuration through `pannonico watch`. The Pro profile also enables Rich Markdown.
-- Free and Pro WASI create process-free configuration for host-built assets.
+With WASI, run `npm run assets:build` on the host before `pannonico build .`.
+Pannonico reads the manifest and assets from that Vite build.
 
-Read the generated `README.md` and run its first commands. Scaffolding does not
-install npm dependencies or start Vite. Continue with the manual steps below
-when you want to add Vite to an existing site or understand every file.
+If you used `--vite`, your site is ready. The numbered setup steps below
+show how to add Vite to an existing site, including one created with plain
+`pannonico scaffold`.
 
 ## Prerequisites
 
@@ -95,9 +100,9 @@ The site accepts Vite 8 releases. Vite `8.3.8` is the current concrete release
 covered by the repository's locked real-build fixture. Check the compatibility
 table in [`vite-integration.md`](integration.md) before changing the major.
 
-Set `private` and `type`, then add the Vite scripts in
-`package.json`. Merge these fields into the generated file. Preserve
-the `devDependencies` entry that npm created for Vite:
+For a manual setup, merge these fields into your existing `package.json`
+and keep the dependencies npm added. The `--vite` starter already includes
+both scripts.
 
 ```json
 {
@@ -110,6 +115,12 @@ the `devDependencies` entry that npm created for Vite:
   }
 }
 ```
+
+In the native starter, `pannonico build` follows `vite.buildCommand` in
+`pannonico.yaml`. It runs `npm run assets:build`, which calls `vite build`.
+During development, `pannonico watch` follows `vite.devCommand` and starts
+the local Vite server directly with Node. Use `npm run assets:dev` only when
+you choose to run Vite separately.
 
 Commit `package-lock.json`. The site owns and locks its Vite version.
 Pannonico selects a supported manifest format from the manifest content, not
@@ -377,7 +388,7 @@ frontend convenience commands are:
 
 - **`npm run assets:dev`**
   - **Underlying command** `vite --host 127.0.0.1 --port 5173 --strictPort`
-  - **Use** Start the fixed local development server.
+  - **Use** Start Vite separately when you manage its development server yourself.
 
 - **`npm run typecheck`**
   - **Underlying command** `tsc --noEmit`
