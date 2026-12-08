@@ -20,8 +20,7 @@ import type {
 const PACKAGE_VERSION =
   /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/
 const AUTHOR = 'Vladimir Jovanovic'
-const DUAL_LICENSE =
-  '(PolyForm-Noncommercial-1.0.0 OR PolyForm-Small-Business-1.0.0)'
+const PACKAGE_LICENSE = 'SEE LICENSE IN LICENSE'
 const PUBLIC_METADATA = Object.freeze({
   bugs: Object.freeze({ url: 'https://github.com/vx-rs/pannonico/issues' }),
   homepage: 'https://github.com/vx-rs/pannonico',
@@ -32,17 +31,13 @@ const PUBLIC_METADATA = Object.freeze({
 })
 
 /**
- * LICENSE_DIGESTS binds every public npm package to the approved chooser and official terms.
+ * LICENSE_DIGESTS binds every public npm package to the approved Sustainable Commercial License 1.0 text.
  *
  * Source and generated-package verification use these values so legal content cannot drift while
  * package metadata and tarball identities remain otherwise valid.
  */
 export const LICENSE_DIGESTS = Object.freeze({
-  LICENSE: '9f30dca948bd498d551be7c4f138bca08792e41f750161e2a50e82b679199ed3',
-  'LICENSES/PolyForm-Noncommercial-1.0.0.md':
-    'c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5',
-  'LICENSES/PolyForm-Small-Business-1.0.0.md':
-    '03eea824bff13316b767424b3e8f49538b46e52d897aecc87d6344343364aa56',
+  LICENSE: '30700c2ccd4e907c0a5e66fc3b643a38c375ebecad7286f2977d6a5af2bdf934',
 })
 const COMMON_FILES = [...Object.keys(LICENSE_DIGESTS), 'README.md']
 
@@ -166,7 +161,7 @@ const validateSourceMetadata = (source: SourcePackageMetadata): void => {
     source.name !== '@vx.rs/pannonico' ||
     source.private !== true ||
     source.author !== AUTHOR ||
-    source.license !== DUAL_LICENSE
+    source.license !== PACKAGE_LICENSE
   ) {
     throw new Error('checked-in launcher source package metadata is invalid')
   }
@@ -208,7 +203,7 @@ export const createLauncherManifest = (
     version,
     description:
       'Verified native launcher with bundled WASI fallback for Pannonico',
-    license: DUAL_LICENSE,
+    license: PACKAGE_LICENSE,
     author: AUTHOR,
     bin: { pannonico: './dist/js/bin/pannonico.js' },
     files: ['dist/js/', 'dist/types/', 'runtime/', ...COMMON_FILES],
@@ -277,7 +272,7 @@ export const createArtifactManifest = (
     name: contract.packageName,
     version: validateNpmVersion(product.productVersion),
     description: `Pannonico ${contract.target} executable artifact`,
-    license: DUAL_LICENSE,
+    license: PACKAGE_LICENSE,
     author: AUTHOR,
     files: [contract.payload, ...COMMON_FILES],
     pannonico: {

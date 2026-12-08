@@ -108,8 +108,12 @@ Report suspected vulnerabilities through
 [GitHub private vulnerability reporting](https://github.com/vx-rs/pannonico/security/advisories/new).
 Read the security policy before reporting.
 
-Pannonico Free is available under either included PolyForm license, at your
-option. See [LICENSE](LICENSE). Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+New releases use Sustainable Commercial License 1.0. You may use Free features for commercial
+work if your business or freelance practice had less than USD 10,000 in total
+turnover in its last completed financial year. At USD 10,000 or more, or to use
+any Pro feature, you need a paid Pro license. You can also buy Pro to support
+the project. Previously published betas keep the terms supplied with them.
+See [the full license](LICENSE). Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Develop the npm package
 

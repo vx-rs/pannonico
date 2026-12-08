@@ -283,8 +283,7 @@ export const verifySourcePackage = async (
     typeof metadata.version !== 'string' ||
     !SOURCE_VERSION.test(metadata.version) ||
     metadata.private !== true ||
-    metadata.license !==
-      '(PolyForm-Noncommercial-1.0.0 OR PolyForm-Small-Business-1.0.0)' ||
+    metadata.license !== 'SEE LICENSE IN LICENSE' ||
     metadata.publishConfig !== undefined ||
     metadata.pannonico !== undefined
   ) {

@@ -386,8 +386,7 @@ const validateGeneratedMetadata = (
   )
   if (
     metadata.author !== 'Vladimir Jovanovic' ||
-    metadata.license !==
-      '(PolyForm-Noncommercial-1.0.0 OR PolyForm-Small-Business-1.0.0)'
+    metadata.license !== 'SEE LICENSE IN LICENSE'
   ) {
     throw new Error(
       `${record.name} generated author or license metadata is invalid`,

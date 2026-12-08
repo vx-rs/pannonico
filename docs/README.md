@@ -19,6 +19,8 @@ directly to the relevant contract.
 10. [Reference](reference/README.md) - look up commands, diagnostics, and
     report fields.
 
+See [Sustainable Commercial License 1.0](license.md) for the Free turnover threshold, Pro rights, and the terms that apply to earlier betas.
+
 ## Installed access
 
 This complete user manual is compiled into each native and WASI product.

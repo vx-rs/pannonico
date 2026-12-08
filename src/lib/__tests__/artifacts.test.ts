@@ -97,7 +97,7 @@ const createArtifactFixture = (
   const manifest: ArtifactFixtureManifest = {
     name: contract.packageName,
     version: LAUNCHER.version,
-    license: '(PolyForm-Noncommercial-1.0.0 OR PolyForm-Small-Business-1.0.0)',
+    license: 'SEE LICENSE IN LICENSE',
     files: [contract.payload],
     pannonico: {
       edition,

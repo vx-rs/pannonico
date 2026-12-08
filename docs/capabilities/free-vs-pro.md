@@ -2,13 +2,15 @@
 
 ## Product definition
 
-**Pannonico Free** is a complete static-site generator when use is permitted by
-either of its Free licenses.
+**Pannonico Free** builds complete static sites. **Pro** adds features such
+as remote HTTPS data and Signed Resources.
 
-**Pannonico Pro** adds bounded external data, advanced content, and output
-transformations. Pro always
-requires separately approved paid Pro or commercial terms; eligibility for a
-Free license does not grant Pro entitlement.
+New releases use Sustainable Commercial License 1.0. You may use Free features for commercial
+work if your business or freelance practice had less than USD 10,000 in total
+turnover in its last completed financial year. At USD 10,000 or more, or to use
+any Pro feature, you need a paid Pro license. You can also buy Pro to support
+the project. Previously published betas keep the terms supplied with them.
+The [full license](../license.md) also explains how to assess a new business.
 
 The governing rule is:
 
@@ -85,7 +87,7 @@ The governing rule is:
 
 - **Category**: Portability; **Functionality**: WASI baseline; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: WASI provides process-independent shared behavior. Individual native-only capabilities remain unavailable by target.
 
-- **Category**: Usage; **Functionality**: Free license choice; **Free**: Yes; **Pro**: No; **Availability and product boundary**: Pannonico Free is available under either the PolyForm Noncommercial License 1.0.0 or the PolyForm Small Business License 1.0.0, at the user's option. Use not permitted by either requires a separate commercial Pannonico license. Pro requires separate paid Pro or commercial terms.
+- **Category**: Usage; **Functionality**: Use without payment below USD 10,000 in annual turnover; **Free**: Yes; **Pro**: No; **Availability and product boundary**: Pro features always require a paid license.
 
 - **Category**: Usage; **Functionality**: User ownership of generated output; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Generated sites have no Pannonico runtime or licensing requirement under the accepted policy.
 

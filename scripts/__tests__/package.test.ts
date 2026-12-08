@@ -59,10 +59,7 @@ test('Expect package metadata to generate the unscoped launcher with bundled WAS
   assert.ok(manifest.keywords?.includes('vite'))
   assert.equal(manifest.version, PRODUCT.productVersion)
   assert.equal(manifest.private, undefined)
-  assert.equal(
-    manifest.license,
-    '(PolyForm-Noncommercial-1.0.0 OR PolyForm-Small-Business-1.0.0)',
-  )
+  assert.equal(manifest.license, 'SEE LICENSE IN LICENSE')
   assert.equal(manifest.homepage, 'https://github.com/vx-rs/pannonico')
   assert.deepEqual(manifest.repository, {
     type: 'git',
@@ -149,15 +146,13 @@ test('Expect package metadata to declare exact full-file allowlists for launcher
   assert.ok(LAUNCHER_FILES.includes('runtime/pannonico.wasm'))
   assert.deepEqual(artifactPayloadFiles(TEST_TARGET), [
     'LICENSE',
-    'LICENSES/PolyForm-Noncommercial-1.0.0.md',
-    'LICENSES/PolyForm-Small-Business-1.0.0.md',
     'README.md',
     'bin/pannonico',
     'package.json',
   ])
 })
 
-test('Expect package metadata to bind source legal files to the approved chooser and official license bytes when evaluating installed-package contracts', () => {
+test('Expect package metadata to bind source legal files to the approved Pannonico license bytes when evaluating installed-package contracts', () => {
   for (const [relative, expectedDigest] of Object.entries(LICENSE_DIGESTS)) {
     const bytes = readFileSync(path.join(PACKAGE_ROOT, ...relative.split('/')))
     assert.equal(

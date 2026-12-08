@@ -150,9 +150,12 @@ keep its output and manifest inside the project. [WASI runtime reference]
 
 ## Licensing and support
 
-Use Pannonico Free under either the **PolyForm Noncommercial License 1.0.0** or
-the **PolyForm Small Business License 1.0.0**. Uses outside both licenses
-require a separate commercial license. [License terms]
+New releases use Sustainable Commercial License 1.0. You may use Free features for commercial
+work if your business or freelance practice had less than USD 10,000 in total
+turnover in its last completed financial year. At USD 10,000 or more, or to use
+any Pro feature, you need a paid Pro license. You can also buy Pro to support
+the project. Previously published betas keep the terms supplied with them.
+Each npm package includes its [license terms].
 
 Published 0.x releases and their documentation are immutable. Later 0.x versions
 may introduce breaking changes. Strict cross-version compatibility starts at
