@@ -20,8 +20,21 @@ no preopen. `manual --eject` receives one selected writable root, while
 `scaffold --with-docs` reuses the scaffold root. Both WASI editions support HTML
 beautification and minification. Pro WASI accepts `--jobs 1`; a larger value requests
 unavailable parallel rendering and exits with capability status `4` before
-project work. Watch, the development server, live reload, remote HTTPS data,
-and native Integrated development mode are unavailable.
+project work.
+
+## Builds and local preview
+
+The bundled Node launcher runs the WASI module in a preview1 host. It passes
+the command arguments and standard streams and can give project commands
+access to one selected directory. Pannonico supplies its HTTP listener,
+file watcher, live reload and Vite child processes through the native
+runtime. On WASI, `pannonico serve` and `pannonico watch` return status 4
+because their native providers are unavailable.
+
+You can build a site with WASI and then serve the resulting directory with a
+native Pannonico executable or another static HTTP server. For Vite projects,
+build the frontend on the host first and keep its output and manifest inside
+the project. Use `pannonico --version` to see which target your launcher chose.
 
 Pro WASI can sign a site when its OpenSSH key files are visible inside the
 existing preopen. Relative signing paths resolve from the selected config file;

@@ -67,6 +67,8 @@ the structured code for programmatic consumers.
 
 - **Code**: `SCAFFOLD_FAILED`; **Meaning**: A scaffold target conflicts or could not be written safely.
 
+- **Code**: `SERVE_FAILED`. The standalone HTTP server could not start or stopped with an error.
+
 - **Code**: `WATCH_FAILED`; **Meaning**: Native watching, serving, or browser opening failed.
 
 - **Code**: `INTERNAL_ERROR`; **Meaning**: An unexpected panic reached the CLI containment boundary.

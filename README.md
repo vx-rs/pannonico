@@ -17,6 +17,7 @@ IDEs.
 
 In Pannonico Free, native `pannonico watch` serves a local preview and reloads
 the browser when output changes. It can also start the site's Vite dev server.
+Run `pannonico serve` to preview an existing `dist` directory after a build.
 Free builds support `--beautify` and `--minify` on native and WASI.
 
 For elapsed time and peak memory on 10,000-page sites, see the

@@ -2,13 +2,14 @@
 
 The CLI contains one compile-time edition. Project
 configuration and environment variables cannot select another edition or add a
-capability. Only an eligible native ad hoc build may ask for an output path.
+capability. Only an eligible native ad hoc build prompts for an output path.
 
 ## Commands
 
 ```text
 pannonico build [flags] [root | page]
 pannonico scaffold [flags] [root]
+pannonico serve [flags] [directory]  # native
 pannonico manual [--eject [root]]
 pannonico mcp [root]
 pannonico capabilities
@@ -20,8 +21,8 @@ pannonico --version
 `-h` aliases `--help`; `-v` and the `version` command alias `--version`.
 Build flags may appear before or after its optional root or page. The root
 defaults to the current directory. `pannonico help <command>` prints
-command-specific usage. Unknown syntax exits `2`; native-only `watch` exits `4`
-on WASI with a target capability diagnostic.
+command-specific usage. Unknown syntax exits `2`. On WASI, `watch` and
+`serve` exit `4` with a native-target diagnostic.
 
 Top-level and manual help end with the documentation-site link. A release may
 compile one optional note after that link, separated by a blank line. The note
@@ -36,6 +37,29 @@ It validates enabled signing and the configured OpenSSH Ed25519 key pair,
 requires a DNS hostname in `site.url`, and prints one copyable `_pannonico`
 TXT line. It does not modify DNS. Free returns capability status `4`.
 See [Signed Resources v1](signed-resources-v1.md).
+
+## Serve a finished site
+
+Run `pannonico serve` from your project directory after a build. It serves
+`./dist` at `http://127.0.0.1:3000` on native Free and Pro. If you copied the
+output elsewhere or built to another directory, pass that directory directly.
+The command reads the files as they are, including signed HTML. It works
+with a directory containing only the completed site.
+
+Relative paths start at the current working directory. Quote a path that
+contains spaces.
+
+| Shell | Relative output directory | Absolute output directory |
+| --- | --- | --- |
+| Linux | `pannonico serve "./My Site/dist"` | `pannonico serve "/home/ana/My Site/dist"` |
+| macOS | `pannonico serve "./My Site/dist"` | `pannonico serve "/Users/ana/My Site/dist"` |
+| Windows PowerShell | `pannonico serve ".\My Site\dist"` | `pannonico serve "C:\Sites\My Site\dist"` |
+
+Put `--host` and `--port` before the directory to change the listening address.
+For example, `pannonico serve --port 8080 public` serves `public` on port
+8080. Press Ctrl+C to stop the server. Use `pannonico watch` when you want
+rebuilds and browser reloads as you edit. WASI returns status 4 for `serve`. See
+[WASI builds and local preview](wasi.md#builds-and-local-preview).
 
 ## MCP
 

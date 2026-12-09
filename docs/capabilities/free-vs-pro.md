@@ -73,6 +73,8 @@ The governing rule is:
 
 - **Category**: Development; **Functionality**: Integrated development mode; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Both native editions provide automatic rebuilds, a preview server, live browser reload, a managed configured Vite development server, and preservation of the last working preview after failed builds.
 
+- **Category**: Development; **Functionality**: Serve a finished site; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Native editions serve the built files with `pannonico serve`. WASI requires a host server.
+
 - **Category**: Automation; **Functionality**: Dry run; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Baseline CI and correctness workflow.
 
 - **Category**: Automation; **Functionality**: Schema-v1 JSON reports; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Basic machine integration remains an adoption feature.

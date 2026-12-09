@@ -61,6 +61,7 @@ Free uses base Markdown unless a project or page explicitly requests Rich
 Markdown. An explicit request is recognized as a stable product option and
 fails with `CAPABILITY_UNSUPPORTED` and status `4`. Native Free supports watch,
 preview serving, successful-build reload and coordinated Vite development.
+Both native editions also provide `pannonico serve` for an already-built output directory.
 Free recognizes the shared `pannonico-inline-css` HTML directive, preserves the
 selected stylesheet, removes the directive, and reports one warning. See
 [`directives.md`](../authoring/directives.md) for the syntax shared by both editions.

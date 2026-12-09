@@ -10,6 +10,9 @@ track's version subsection.
   Free use, including commercial work, is available below USD 10,000 in annual
   business turnover. A paid commercial license is required at or above that
   amount or to use Pro features.
+- **CLI**. Add native `pannonico serve` to preview a finished site over HTTP.
+  It defaults to `dist` and accepts a relative or absolute output directory.
+  Signed and unsigned files are served as written.
 - **CLI**. Explain which Vite files and scripts scaffolding creates, when
   dependencies need to be installed, and how build and watch run Vite.
 - **CLI**. Include the license in the installed CLI manual, npm packages and

@@ -21,6 +21,11 @@ The default scaffold uses `pages/`, `layouts/`, `partials/`, `data/`, and
 version-matched manual to `my-site/documentation/`; omit it when the project
 does not need a local copy.
 
+With a native executable, run `pannonico serve my-site/dist` to preview the
+finished site over HTTP. Open the URL it prints in your browser. See the
+[CLI reference](../reference/cli.md#serve-a-finished-site) for other output
+directories and Windows path examples.
+
 Continue with:
 
 1. [Configuration and authoring](../authoring/README.md)

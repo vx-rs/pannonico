@@ -59,8 +59,9 @@ npm ci
 pannonico build
 ```
 
-Deploy `dist/`, or run `pannonico watch` to serve a local preview at
-`http://127.0.0.1:3000/`. For a site without a frontend toolchain, `pannonico
+Run `pannonico serve` to preview the finished `dist/` at
+`http://127.0.0.1:3000/`. Run `pannonico watch` for rebuilds and browser reloads
+while editing. For a site without a frontend toolchain, `pannonico
 scaffold my-site` and `pannonico build my-site` are enough.  Standalone native
 binaries are available from [GitHub Releases].
 
@@ -70,6 +71,7 @@ Run these from your site directory. With a project-local installation, prefix
 each command with `npx`.
 
 ```sh
+pannonico serve           # Serve the finished dist/ over HTTP (native)
 pannonico watch           # Rebuild and reload the local preview (native)
 pannonico build --dry-run # Validate the site without writing output
 pannonico build --minify  # Write the site to dist/ with compact HTML
@@ -144,9 +146,10 @@ permission denied. An integrity failure stops the launcher.
 
 WASI supports scaffolding, builds, dry runs, HTML minification, and MCP over
 stdio. It renders pages sequentially and can access only the selected project
-directory. Watch, live preview, and launching Vite from Pannonico require a
-native binary. To build a Vite site with WASI, build the frontend separately and
-keep its output and manifest inside the project. [WASI runtime reference]
+directory. The WASI host does not provide Pannonico’s native HTTP listener,
+file watcher or Vite process support. For a site built with WASI, use a native
+`pannonico serve` or another static HTTP server to preview the finished files.
+Build Vite assets separately and keep the output and manifest inside the project. [WASI runtime reference]
 
 ## Licensing and support
 
