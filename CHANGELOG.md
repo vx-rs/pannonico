@@ -6,6 +6,16 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
+- **CLI and LSP**. Adopt Sustainable Commercial License 1.0 for new releases.
+  Free use, including commercial work, is available below USD 10,000 in annual
+  business turnover. A paid commercial license is required at or above that
+  amount or to use Pro features.
+- **CLI**. Explain which Vite files and scripts scaffolding creates, when
+  dependencies need to be installed, and how build and watch run Vite.
+- **CLI**. Include the license in the installed CLI manual, npm packages and
+  Debian copyright file. Link to the version-matched license from Homebrew and
+  WinGet. Name Vladimir Jovanović in the Debian and WinGet metadata.
+
 ## 0.8.1
 
 ### CLI
