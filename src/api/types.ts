@@ -48,7 +48,7 @@ export interface BuildOptions extends RootOptions {
   /** Page-rendering workers. Availability and bounds are determined by the binary. */
   jobs?: number
   /** Write unsigned dedicated site output in place. Interrupted writes can leave incomplete files. */
-  nitro?: boolean
+  turbo?: boolean
   /** Run the in-memory build phases without publishing the site. */
   dryRun?: boolean
   /** Write the existing JSON report to this invocation-relative file. */
@@ -65,10 +65,10 @@ export interface BuildOptions extends RootOptions {
   minify?: boolean
 }
 
-/** Native watch flags. The binary rejects dry-run and invocation data in watch. */
+/** Native watch flags. Watch excludes Turbo, dry runs, and invocation data. */
 export interface WatchOptions extends Omit<
   BuildOptions,
-  'dryRun' | 'data' | 'dataUrls' | 'nitro'
+  'dryRun' | 'data' | 'dataUrls' | 'turbo'
 > {
   /** Preview-server bind host; the binary defaults to 127.0.0.1. */
   host?: string

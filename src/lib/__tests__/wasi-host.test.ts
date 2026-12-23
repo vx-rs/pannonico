@@ -353,9 +353,9 @@ test('Expect the WASI host to forward build feature flags to the selected editio
     for (const flag of [
       '--beautify',
       '--minify',
-      '--nitro',
-      '--nitro=true',
-      '--nitro=false',
+      '--turbo',
+      '--turbo=true',
+      '--turbo=false',
     ]) {
       const invocation = await prepareWasiInvocation(['build', flag, project], {
         environment: {},

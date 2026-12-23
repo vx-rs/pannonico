@@ -20,9 +20,10 @@ integration guide]
 On December 3, 2026, a native development build of Pannonico Free and Hugo
 0.171.0 built **10,000-page sites** on an AMD Ryzen 9 9950X running Linux under
 WSL2. Each cell shows **wall time / peak resident memory** in seconds and MiB,
-using the median of three runs after one warm-up.
+using the median of three runs after one warm-up. The Turbo column shows
+the direct-write mode measured under its original name, `--nitro`.
 
-| Fixture       | Destination |        Pannonico |            Nitro |     Hugo 0.171.0 |
+| Fixture       | Destination |        Pannonico |            Turbo |     Hugo 0.171.0 |
 |---------------|-------------|-----------------:|-----------------:|-----------------:|
 | HTML/partials | Clean       | 5.86 s / 265 MiB | 5.01 s / 250 MiB | 5.95 s / 276 MiB |
 | HTML/partials | Rebuild     | 6.52 s / 263 MiB | 1.43 s / 252 MiB | 8.70 s / 294 MiB |
@@ -37,8 +38,8 @@ Rebuilds update a previously built site with a changed page, a new route, and a
 removed route. Hugo ran with `--cleanDestinationDir` to remove stale output.
 
 Standard Pannonico stages and verifies the site before replacing the previous
-output. Use `pannonico build --nitro` for disposable
-output, such as a CI artifact. Nitro reuses route directories and writes files
+output. Use `pannonico build --turbo` for disposable
+output, such as a CI artifact. Turbo reuses route directories and writes files
 in place. An interrupted build can leave partial files. Deploy that directory
 only after the build succeeds.
 

@@ -118,7 +118,7 @@ available capability names shown by `pannonico capabilities`.
 
   Lower the publication worker limit.
 
-- **`--nitro`**
+- **`--turbo`**
 
   Write unsigned site output directly into a dedicated directory. A warning
   goes to stderr before publication, even with `--quiet`. An interruption can
@@ -326,7 +326,7 @@ discovery surfaces.
 
 The `watch` command provides Integrated development mode: automatic Pannonico
 rebuilds, a preview server, live browser reload, and a managed configured Vite
-development server. `watch` accepts the normal project build flags except `--nitro`, `--dry-run`, `--data`,
+development server. `watch` accepts the normal project build flags except `--turbo`, `--dry-run`, `--data`,
 and `--data-url`, plus `--host`
 (default `127.0.0.1`), `--port` (default `3000`), and `--open`. It builds once,
 then polls and coalesces project changes. Rebuilds never overlap. A source

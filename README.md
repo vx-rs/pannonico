@@ -23,7 +23,7 @@ Free builds support `--beautify` and `--minify` on native and WASI.
 For elapsed time and peak memory on 10,000-page sites, see the
 [benchmark results].
 
-Use `pannonico build --nitro` for disposable output. An interrupted build can leave missing or malformed files. The default build stages and verifies the site before replacement. [Build modes and recovery]
+Use `pannonico build --turbo` for disposable output. An interrupted build can leave missing or malformed files. The default build stages and verifies the site before replacement. [Build modes and recovery]
 
 ## Install
 

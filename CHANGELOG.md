@@ -6,6 +6,10 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
+- **CLI**. Replace `pannonico build --nitro` with `pannonico build --turbo`
+  in scripts. The CLI rejects the old flag. In Node.js, replace `nitro: true`
+  with `turbo: true`. JavaScript ignores the old option and uses the default
+  staged build.
 - **CLI and LSP**. Build with Go 1.27.5 and parse Markdown with Goldmark
   2.2.1. Keep inline code in image descriptions, including literal template
   examples. Multiline code in those descriptions now uses spaces between lines.

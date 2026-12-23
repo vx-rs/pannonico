@@ -174,17 +174,17 @@ try {
   const expected = await readFile(pagePath)
   const stalePath = path.join(root, 'output', 'removed.html')
   await writeFile(stalePath, 'old route')
-  const direct = await build({ ...options, nitro: true }, execution)
-  assert.match(direct.stderr, /--nitro/)
+  const direct = await build({ ...options, turbo: true }, execution)
+  assert.match(direct.stderr, /--turbo/)
   assert.deepEqual(await readFile(pagePath), expected)
   await assert.rejects(access(stalePath), { code: 'ENOENT' })
-  // A fresh Nitro destination also needs to create its ancestors and route directories.
+  // A fresh Turbo destination also needs to create its ancestors and route directories.
   await mkdir(path.join(root, 'pages', 'guide'))
   await copyFile(
     path.join(root, 'pages', 'index.html'),
     path.join(root, 'pages', 'guide', 'index.html'),
   )
-  await build({ ...options, out: 'fresh/site', nitro: true }, execution)
+  await build({ ...options, out: 'fresh/site', turbo: true }, execution)
   assert.deepEqual(
     await readFile(path.join(root, 'fresh', 'site', 'guide', 'index.html')),
     expected,

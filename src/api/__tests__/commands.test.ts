@@ -93,7 +93,7 @@ const BUILD_VALUES: [
   ['reportJson', 'reports/build.json', ['--report-json=reports/build.json']],
 ]
 const BUILD_BOOLEANS = [
-  ['nitro', 'nitro'],
+  ['turbo', 'turbo'],
   ['dryRun', 'dry-run'],
   ['quiet', 'quiet'],
   ['verbose', 'verbose'],

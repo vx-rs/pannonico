@@ -15,13 +15,13 @@ inside one, or otherwise overlap it. `PATH_CHILD_PROJECT_OVERLAP` leaves the
 existing output untouched and prevents staging, remote fetches, and managed
 frontend commands.
 
-## Direct writes with `--nitro`
+## Direct writes with `--turbo`
 
-Use `pannonico build --nitro --out preview-output .` for a disposable preview
+Use `pannonico build --turbo --out preview-output .` for a disposable preview
 or a CI artifact that readers will see only after a successful build. Use the
 ordinary staged build for a directory already serving a site.
 
-Nitro validates the output plan and reads copied inputs before touching the
+Turbo validates the output plan and reads copied inputs before touching the
 destination. It reuses existing route directories, removes obsolete entries,
 and writes every planned file directly. It skips the rollback backup, per-file
 disk sync, and final readback. Readers can see an incomplete tree even during
