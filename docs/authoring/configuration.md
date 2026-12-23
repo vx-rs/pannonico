@@ -141,6 +141,11 @@ See [`markdown.md`](markdown.md) for syntax and scope.
 
 Asset signing (Signed Resources) is experimental and requires further testing.
 
+Run `pannonico create-signing-keys` in Pro to configure site signing.
+**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
+storage outside the project.** Use `-n` to reuse existing keys without a
+prompt or `-y` to replace them. Both flags create a pair if neither file exists.
+
 `signing.enabled: true` requests the Pro `signed-resources` capability. Both
 `signing.privateKey` and `signing.publicKey` are required then. They name
 dedicated, unencrypted OpenSSH Ed25519 files; key material is never placed in

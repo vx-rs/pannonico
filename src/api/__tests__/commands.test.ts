@@ -128,6 +128,7 @@ const HELP_TOPICS: HelpTopic[] = [
   'scaffold',
   'manual',
   'mcp',
+  'create-signing-keys',
   'signing-dns',
   'capabilities',
 ]

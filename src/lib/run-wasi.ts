@@ -145,11 +145,11 @@ const SCAFFOLD_FLAGS = new Set([
  * prepareWasiInvocation converts one supported CLI invocation into a confined guest contract.
  *
  * Informational commands receive no filesystem. Build, manual ejection,
- * scaffold, and MCP receive exactly one real, non-root, non-symlink directory
+ * scaffold, signing commands and MCP receive one real, non-root directory
  * at `/project`; a positional build file uses its parent and guest file
  * identity. Manual ejection and scaffold require that directory to exist
- * before host preparation. Bare/help manual, MCP help, and signing-dns help open nothing. Unknown
- * or escaping syntax rejects before WASI starts.
+ * before host preparation. Manual, MCP and signing help open nothing.
+ * The host rejects symlinked project roots and escaping paths before starting WASI.
  *
  * @param {string[]} rawArguments Product command arguments.
  * @param {object} options Working-directory, environment, and filesystem overrides.
@@ -219,7 +219,8 @@ export const prepareWasiInvocation = async (
   if (
     command !== 'build' &&
     command !== 'scaffold' &&
-    command !== 'signing-dns'
+    command !== 'signing-dns' &&
+    command !== 'create-signing-keys'
   ) {
     return { args, env, preopens: {} }
   }
@@ -336,7 +337,15 @@ export const runWasiExecutable = async (
         module as WebAssembly.Module,
         imports as WebAssembly.Imports,
       )
-  return wasi.start(instance)
+  // WASI preview1 cannot set Unix file modes. Limit access during the
+  // synchronous guest call so a private key is owner-only from creation.
+  if (invocation.args[0] !== 'create-signing-keys') return wasi.start(instance)
+  const previous = process.umask(0o077)
+  try {
+    return wasi.start(instance)
+  } finally {
+    process.umask(previous)
+  }
 }
 
 // Argument parsing
@@ -508,12 +517,12 @@ const validateScaffoldPathComponents = async (
  * filesystem-free. It preserves option order, marks paths for translation, distinguishes an omitted
  * root from an explicit empty root, and rejects unsafe grammar before filesystem or WASI work.
  *
- * @param {"build" | "scaffold" | "signing-dns"} command Supported project command.
+ * @param {"build" | "scaffold" | "signing-dns" | "create-signing-keys"} command Supported project command.
  * @param {string[]} args Arguments following the command.
  * @returns {{help: boolean, root: string | undefined, tokens: Array<string | {name: string, value: string}>}} Parsed role assignment and guest-visible option tokens.
  */
 const parseProjectCommand = (
-  command: 'build' | 'scaffold' | 'signing-dns',
+  command: 'build' | 'scaffold' | 'signing-dns' | 'create-signing-keys',
   args: ReadonlyArray<string>,
 ): ParsedProjectCommand => {
   const tokens: Array<string | PathToken> = []
@@ -557,7 +566,9 @@ const parseProjectCommand = (
       tokens.push(argument)
     } else if (
       (command === 'build' && BUILD_FLAGS.has(name)) ||
-      (command === 'scaffold' && SCAFFOLD_FLAGS.has(name))
+      (command === 'scaffold' && SCAFFOLD_FLAGS.has(name)) ||
+      (command === 'create-signing-keys' &&
+        (argument === '-y' || argument === '-n'))
     ) {
       tokens.push(argument)
     } else if (argument.startsWith('-')) {

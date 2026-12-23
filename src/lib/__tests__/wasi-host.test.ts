@@ -754,6 +754,34 @@ test('Expect the WASI host to run preview1 with inherited stream descriptors and
   assert.deepEqual(imports, { wasi_snapshot_preview1: { test: true } })
 })
 
+// Key creation and reuse must have identical host access.
+test('Expect signing key setup to forward both overwrite choices and grant only the selected project', async () => {
+  const root = mkdtempSync(join(TEST_TEMP_ROOT, 'pannonico-keys-host-'))
+  try {
+    for (const flag of ['-y', '-n']) {
+      const invocation = await prepareWasiInvocation([
+        'create-signing-keys',
+        flag,
+        root,
+      ])
+      assert.deepEqual(invocation.args, [
+        'create-signing-keys',
+        flag,
+        '/project',
+      ])
+      assert.deepEqual(invocation.preopens, { '/project': root })
+    }
+    await assert.rejects(
+      prepareWasiInvocation(['create-signing-keys', '-y', '']),
+      /root cannot be empty/,
+    )
+    const help = await prepareWasiInvocation(['create-signing-keys', '--help'])
+    assert.deepEqual(help.preopens, {})
+  } finally {
+    rmSync(root, { force: true, recursive: true })
+  }
+})
+
 // Signing uses the same single-root grant as builds; help must not touch a missing root.
 test('Expect the WASI host to map signing-dns config and root while keeping help filesystem-free when preparing the selected runtime invocation', async () => {
   const root = mkdtempSync(join(TEST_TEMP_ROOT, 'pannonico-signing-host-'))

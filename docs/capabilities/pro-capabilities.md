@@ -52,7 +52,9 @@ Native and WASI Pro advertise `signed-resources` version 1. An explicit
 before a publishing build, then hashes finished staged resources and writes one
 signed manifest. A dry run checks capability and renders the manifest location
 without opening keys. Free recognizes the config fields but returns
-`CAPABILITY_UNSUPPORTED` for enabled signing. The `signing-dns` helper reads the
+`CAPABILITY_UNSUPPORTED` for enabled signing. Run `pannonico create-signing-keys` to create
+or reuse a pair. Back up the private key outside the project.
+The `signing-dns` helper reads the
 same pair and prints the DNS TXT record; it does not publish DNS.
 See [Signed Resources v1](../reference/signed-resources-v1.md).
 

@@ -6,6 +6,10 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
+- **CLI**. Run `pannonico create-signing-keys` in Pro to create or reuse a
+  dedicated Ed25519 pair, enable signing in `pannonico.yaml` and exclude
+  `/.signing-keys/` from Git. Use `-n` to keep existing keys or `-y` to
+  replace them without prompting. Pannonico previews hide the key directory.
 - **CLI**. Replace `pannonico build --nitro` with `pannonico build --turbo`
   in scripts. The CLI rejects the old flag. In Node.js, replace `nitro: true`
   with `turbo: true`. JavaScript ignores the old option and uses the default

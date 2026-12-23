@@ -119,7 +119,7 @@ output and does not modify DNS.
 Its stdout contains the exact binary's textual capability list.
 `version(execution?)` returns version/edition/target output.
 `help(topic?, execution?)` accepts any `HelpTopic`: `build`, `watch`, `scaffold`,
-`manual`, `mcp`, `signing-dns`, or `capabilities`; omit the topic for root help.
+`manual`, `mcp`, `create-signing-keys`, `signing-dns`, or `capabilities`; omit the topic for root help.
 
 ## Watch and MCP processes
 

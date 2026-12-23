@@ -68,6 +68,13 @@ Other exports include `scaffold`, `manual`, `capabilities`, `version`, `help`,
 See the [programmatic API manual](documentation/user-manual/programmatic-api.md)
 for all commands, flag mappings, errors, reports, and watch/MCP process handles.
 
+## Site signing with Pro (experimental)
+
+Run `pannonico create-signing-keys` in Pro to configure site signing.
+**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
+storage outside the project.** Use `-n` to reuse existing keys without a
+prompt or `-y` to replace them. Both flags create a pair if neither file exists.
+
 ## Documentation
 
 Browse the complete [user manual](docs/README.md). To copy the manual matching

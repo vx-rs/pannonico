@@ -117,6 +117,7 @@ export type HelpTopic =
   | 'scaffold'
   | 'manual'
   | 'mcp'
+  | 'create-signing-keys'
   | 'signing-dns'
   | 'capabilities'
 

@@ -62,7 +62,9 @@ interface InstalledPackageOptions {
  *
  * @param {string} installRoot Installed workspace root.
  * @param {string[]} nodeArguments Arguments passed to the current Node executable.
- * @param {{cwd?: string, environment?: NodeJS.ProcessEnv}} options Process context.
+ * @param {object} options Process context.
+ * @param options.cwd Invocation directory, defaulting to the installed workspace.
+ * @param options.environment Child environment, defaulting to the current process environment.
  * @returns {Promise<{status: number, stderr: string, stdout: string}>} Bounded completed result.
  */
 const runInstalledNode = async (
@@ -133,7 +135,9 @@ const runInstalledNode = async (
  *
  * @param {string} installRoot Installed workspace root.
  * @param {string[]} args Product arguments.
- * @param {{cwd?: string, environment?: NodeJS.ProcessEnv}} options Process context.
+ * @param {object} options Process context.
+ * @param options.cwd Invocation directory, defaulting to the installed workspace.
+ * @param options.environment Child environment, defaulting to the current process environment.
  * @returns {Promise<{status: number, stderr: string, stdout: string}>} Bounded completed result.
  */
 const runInstalledCLI = async (
@@ -277,7 +281,10 @@ export const installedTestTemporaryRoot = async (
  * cases run the launcher's bundled WASI file; focused launcher tests separately own the stable
  * fallback diagnostics.
  *
- * @param {{edition: "free" | "pro", installRoot: string, packageManifest: string}} options Explicit test inputs.
+ * @param {object} options Explicit test inputs.
+ * @param options.edition Expected edition, which selects the signing checks for Pro.
+ * @param options.installRoot Workspace containing the installed launcher and native package.
+ * @param options.packageManifest Package set used to verify the installed product identity.
  * @returns {Promise<void>} Resolves after native and fallback installed-byte checks pass.
  */
 export const testInstalledPackage = async (
@@ -515,6 +522,36 @@ export const testInstalledPackage = async (
       )
       assert.match(nativeDNS.stdout, /_pannonico\.example\.com/)
       assert.equal(wasiDNS.stdout, nativeDNS.stdout)
+
+      // Reuse across native and WASI must preserve the published identity.
+      const publicFile = path.join(relativeSite, '.signing-keys/id_ed25519.pub')
+      for (const target of [installRoot, isolatedInstall]) {
+        await runInstalledCLI(
+          target,
+          ['create-signing-keys', '-y', 'relative-site'],
+          { cwd: operationRoot, environment },
+        )
+        const created = await readFile(publicFile, 'utf8')
+        assert.match(created, /^ssh-ed25519 /)
+        // Remove the paths so a no-op reuse command cannot pass this check.
+        await writeFile(
+          path.join(relativeSite, 'pannonico.yaml'),
+          'version: 1\nsite:\n  url: https://example.com\n',
+        )
+        const other = target === installRoot ? isolatedInstall : installRoot
+        await runInstalledCLI(
+          other,
+          ['create-signing-keys', '-n', 'relative-site'],
+          { cwd: operationRoot, environment },
+        )
+        assert.equal(await readFile(publicFile, 'utf8'), created)
+        const dns = await runInstalledCLI(
+          other,
+          ['signing-dns', 'relative-site'],
+          { cwd: operationRoot, environment },
+        )
+        assert.match(dns.stdout, /_pannonico\.example\.com/)
+      }
     }
   } finally {
     await rm(operationRoot, { force: true, recursive: true })

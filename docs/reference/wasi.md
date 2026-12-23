@@ -36,6 +36,10 @@ native Pannonico executable or another static HTTP server. For Vite projects,
 build the frontend on the host first and keep its output and manifest inside
 the project. Use `pannonico --version` to see which target your launcher chose.
 
+Pro WASI supports `create-signing-keys` in the selected project. The npm
+launcher uses an owner-only creation mask during setup on Unix. With a
+custom WASI host, restrict access to the private key on the host filesystem.
+
 Pro WASI can sign a site when its OpenSSH key files are visible inside the
 existing preopen. Relative signing paths resolve from the selected config file;
 paths outside the preopen cannot be read by the WASI process. No host key agent

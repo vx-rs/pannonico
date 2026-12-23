@@ -13,6 +13,7 @@ pannonico serve [flags] [directory]  # native
 pannonico manual [--eject [root]]
 pannonico mcp [root]
 pannonico capabilities
+pannonico create-signing-keys [-y | -n] [root]  # Pro only
 pannonico signing-dns [--config PATH] [root]  # Pro only
 pannonico --help
 pannonico --version
@@ -31,6 +32,15 @@ output is redirected, and absent when the release configures an empty value.
 
 Both native editions provide `pannonico watch [flags] [root]`.
 Asset signing (Signed Resources) is experimental and requires further testing.
+
+Run `pannonico create-signing-keys` in Pro to configure site signing.
+**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
+storage outside the project.** Use `-n` to reuse existing keys without a
+prompt or `-y` to replace them. Both flags create a pair if neither file exists.
+
+Answering **no** validates the existing pair and updates `pannonico.yaml`.
+An incomplete or invalid pair prevents reuse. Setup adds `/.signing-keys/`
+to `.gitignore`. The next signed build publishes the public key and manifest.
 
 Both Pro targets provide `pannonico signing-dns [--config PATH] [root]`.
 It validates enabled signing and the configured OpenSSH Ed25519 key pair,

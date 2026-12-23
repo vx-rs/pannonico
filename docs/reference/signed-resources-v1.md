@@ -8,6 +8,32 @@ The signature authenticates the hash list relative to a trusted Ed25519 key. It
 does not secure the server, prove that an older signed build is current, or
 attest to changes made to the live DOM after loading.
 
+## Set up signing keys
+
+Run `pannonico create-signing-keys` in the project root with Pannonico Pro.
+It creates a dedicated OpenSSH Ed25519 pair in `.signing-keys/`, adds
+`/.signing-keys/` to `.gitignore` and enables signing in `pannonico.yaml`.
+
+**Copy `.signing-keys/id_ed25519` to secure storage outside the project.**
+The private key is unencrypted. Anyone with a copy can sign as your site.
+Keep a backup of the matching `.pub` file so you can restore the pair.
+
+To use your own pair, copy the unencrypted private key to
+`.signing-keys/id_ed25519` and the public key to `.signing-keys/id_ed25519.pub`.
+Run `pannonico create-signing-keys -n` or answer **no** to replacement.
+Pannonico checks that the keys match and updates the configuration without
+rewriting either key. If one file is missing or the pair is invalid, setup
+stops without changing files. If both files are absent, `-n` creates a pair.
+
+Answer **yes** or use `-y` to replace both keys. Back up the old pair first.
+After replacement, rebuild the site. If you publish a DNS key, run
+`pannonico signing-dns` and update the TXT record to match.
+
+Pannonico's preview server hides `.signing-keys/`. Git ignore rules have
+no effect on files already tracked. Keep keys out of published source
+folders and deploy only the build output. Setup leaves `dist/` alone.
+Run `pannonico build` to publish the public key and manifest.
+
 ## Output files
 
 A signed site contains two files at its output root:
