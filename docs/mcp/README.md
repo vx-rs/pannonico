@@ -129,7 +129,7 @@ cannot be read through MCP.
 
 ## Protocol compatibility
 
-The built-in server uses the official MCP Go SDK v1.7.0. The SDK advertises and
+The built-in server uses the official MCP Go SDK v1.9.1. The SDK advertises and
 negotiates supported protocol revisions through normal discovery and legacy
 initialization flows. Clients should use that negotiation instead of assuming
 one hard-coded protocol revision.

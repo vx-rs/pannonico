@@ -153,6 +153,12 @@ const SCAFFOLD_FLAGS = new Set([
  *
  * @param {string[]} rawArguments Product command arguments.
  * @param {object} options Working-directory, environment, and filesystem overrides.
+ * @param options.cwd Base for relative paths, defaulting to the process directory.
+ * @param options.environment Source of the optional `SOURCE_DATE_EPOCH` value.
+ * @param options.lstat Inspects scaffold path components without following links.
+ * @param options.realpath Resolves the canonical project path.
+ * @param options.stat Checks whether the resolved path is a file or directory.
+ * @param options.mkdir Unused. The host requires an existing directory.
  * @returns {Promise<{args: string[], env: Record<string, string>, preopens: Record<string, string>}>} Confined guest invocation.
  */
 export const prepareWasiInvocation = async (
@@ -255,7 +261,7 @@ export const prepareWasiInvocation = async (
     ? `${GUEST_PROJECT}/${path.basename(realSelected)}`
     : GUEST_PROJECT
 
-  const guestArguments = [command]
+  const guestArguments: string[] = [command]
   for (const token of parsed.tokens) {
     if (typeof token === 'string') {
       guestArguments.push(token)
@@ -286,6 +292,19 @@ export const prepareWasiInvocation = async (
  * @param {string} modulePath Manifest-verified WASI member path.
  * @param {string[]} rawArguments Product command arguments from the launcher.
  * @param {object} options Working-directory, stream, environment, and focused-test overrides.
+ * @param options.cwd Base for relative paths, defaulting to the process directory.
+ * @param options.environment Source of the optional `SOURCE_DATE_EPOCH` value.
+ * @param options.lstat Inspects scaffold path components without following links.
+ * @param options.realpath Resolves the canonical project path.
+ * @param options.stat Checks whether the resolved path is a file or directory.
+ * @param options.mkdir Unused. The host requires an existing directory.
+ * @param options.Wasi Replaces the Node preview1 host in tests.
+ * @param options.readModule Reads the verified module bytes.
+ * @param options.compile Replaces `WebAssembly.compile` in tests.
+ * @param options.instantiate Links the module to the host imports.
+ * @param options.stdin Guest input, defaulting to process stdin.
+ * @param options.stdout Guest output, defaulting to process stdout.
+ * @param options.stderr Guest diagnostics, defaulting to process stderr.
  * @returns {Promise<number>} Exact preview1 guest exit status.
  * @throws {Error} When invocation confinement, module read, compilation, or instantiation fails.
  */
@@ -397,6 +416,8 @@ const parseManualCommand = (
  *
  * @param {string} selected Absolute host path selected by cwd or the explicit positional.
  * @param {object} options Filesystem overrides used by focused tests.
+ * @param options.realpath Resolves the canonical project path.
+ * @param options.stat Checks whether the resolved path is a file or directory.
  * @returns {Promise<string>} Canonical non-root directory to preopen.
  */
 const validateMcpRoot = async (
@@ -435,6 +456,7 @@ const validateMcpRoot = async (
  *
  * @param {string} selected Absolute non-root scaffold path.
  * @param {object} options Injectable filesystem operations used by focused tests.
+ * @param options.lstat Inspects scaffold path components without following links.
  * @returns {Promise<void>} Resolves when the complete lexical path exists as directories.
  * @throws {Error} When a component is missing, a symlink, a non-directory, or cannot be inspected.
  */

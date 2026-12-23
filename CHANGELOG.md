@@ -6,6 +6,18 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
+- **CLI and LSP**. Build with Go 1.27.5 and parse Markdown with Goldmark
+  2.2.1. Keep inline code in image descriptions, including literal template
+  examples. Multiline code in those descriptions now uses spaces between lines.
+- **CLI**. Highlight Pro Markdown code fences with Chroma 3.1.1. Expand
+  abbreviations after inline formatting and keep image descriptions readable
+  when they contain a defined abbreviation.
+- **CLI**. Keep structured diagnostics and their text equivalents available to
+  MCP clients when page inspection, rendering or publication fails with MCP
+  Go SDK 1.9.1.
+- **CLI**. Generate Vite projects with Vite 8.4.5, TypeScript 7.1.2 and
+  Sass 1.109.0 in the lockfile. Update the npm package and demo build tools
+  for Node.js 24.24.0.
 - **CLI and LSP**. Adopt Sustainable Commercial License 1.0 for new releases.
   Free use, including commercial work, is available below USD 10,000 in annual
   business turnover. A paid commercial license is required at or above that

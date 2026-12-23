@@ -13,8 +13,8 @@
   "devDependencies": {
     "@vx.rs/pannonico": "file:..",
     "lightningcss": "1.33.0",
-    "sass": "1.108.2",
-    "typescript": "7.0.2",
-    "vite": "^8.3.8"
+    "sass": "1.109.0",
+    "typescript": "7.1.2",
+    "vite": "^8.4.5"
   }
 }
