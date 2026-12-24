@@ -14,7 +14,6 @@ import {
   manual,
   mcp,
   scaffold,
-  signingDns,
   version,
   watch,
 } from '../../index.js'
@@ -56,7 +55,6 @@ const FINITE = [
   ['build', () => build(), ['build']],
   ['scaffold', () => scaffold(), ['scaffold']],
   ['manual', () => manual(), ['manual']],
-  ['signingDns', () => signingDns(), ['signing-dns']],
   ['capabilities', () => capabilities(), ['capabilities']],
   ['version', () => version(), ['--version']],
   ['help', () => help(), ['help']],
@@ -118,7 +116,6 @@ const ROOT_COMMANDS: [
   ['build', build, 'finite'],
   ['scaffold', scaffold, 'finite'],
   ['manual', manual, 'finite'],
-  ['signing-dns', signingDns, 'finite'],
   ['watch', watch, 'watch'],
   ['mcp', mcp, 'mcp'],
 ]
@@ -128,8 +125,7 @@ const HELP_TOPICS: HelpTopic[] = [
   'scaffold',
   'manual',
   'mcp',
-  'create-signing-keys',
-  'signing-dns',
+  'keys',
   'capabilities',
 ]
 
@@ -235,26 +231,6 @@ describe('Expect manual to expose ejection and help independently', () => {
     await manual({ help })
     expect(PROCESS.runCommand).toHaveBeenCalledExactlyOnceWith(
       ['manual', `--help=${help}`],
-      {},
-    )
-  })
-})
-
-describe('Expect signingDns to retain its command-specific grammar', () => {
-  test.each(['', '--help', 'keys/config č.yaml'])(
-    'when config is %j',
-    async config => {
-      await signingDns({ config })
-      expect(PROCESS.runCommand).toHaveBeenCalledExactlyOnceWith(
-        ['signing-dns', '--config', config],
-        {},
-      )
-    },
-  )
-  test.each([true, false])('when help is %s', async help => {
-    await signingDns({ help })
-    expect(PROCESS.runCommand).toHaveBeenCalledExactlyOnceWith(
-      ['signing-dns', ...(help ? ['--help'] : [])],
       {},
     )
   })

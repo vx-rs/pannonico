@@ -38,14 +38,22 @@ partial, helper, frontmatter, data, localization, and Markdown replacements.
 
 Asset signing (Signed Resources) is experimental and requires further testing.
 
-Run `pannonico create-signing-keys` in Pro to configure site signing.
-**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
-storage outside the project.** Use `-n` to reuse existing keys without a
-prompt or `-y` to replace them. Both flags create a pair if neither file exists.
+Start in the project root. If `pannonico.yaml` is missing, create it with
+the line `version: 1`. For DNS verification, set `site.url` to the public
+site URL before you generate keys.
 
-Add the conditional `.pannonico.integrityManifestURL` meta element to the
-shared layout. Run `pannonico signing-dns` to see the TXT value and
-`pannonico build` to produce the two site-root metadata files. The
-[Signed Resources reference](../reference/signed-resources-v1.md) covers the
+1. Run `pannonico keys generate` with native Pro. **Back up the private
+   `pannonico-key` file in a secure location off this computer.**
+2. From the directory containing `pannonico.yaml`, run the import command
+   printed by the generator. Approve automatic signing for this example.
+3. For a subfolder deployment, add the `.pannonico.integrityManifestURL`
+   hint to the shared layout before building.
+4. Run `pannonico build`. Deploy `pannonico-key.pub` and
+   `pannonico-integrity.json` with the site.
+5. For DNS verification, publish the TXT record shown by
+   `pannonico keys --help`. For a local check, choose **Local only** for
+   the preview host in Firefox Settings.
+
+The [Signed Resources reference](../reference/signed-resources-v1.md) covers the
 full byte format, subfolder paths, and DNSSEC trust boundary. Do not publish
 the private key with the site.

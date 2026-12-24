@@ -13,8 +13,10 @@ pannonico serve [flags] [directory]  # native
 pannonico manual [--eject [root]]
 pannonico mcp [root]
 pannonico capabilities
-pannonico create-signing-keys [-y | -n] [root]  # Pro only
-pannonico signing-dns [--config PATH] [root]  # Pro only
+pannonico keys generate                       # Pro, native
+pannonico keys import [-y | -n] <directory>  # Pro, native
+pannonico keys sign [project-root]            # Pro
+pannonico keys --help                         # Pro
 pannonico --help
 pannonico --version
 ```
@@ -33,19 +35,18 @@ output is redirected, and absent when the release configures an empty value.
 Both native editions provide `pannonico watch [flags] [root]`.
 Asset signing (Signed Resources) is experimental and requires further testing.
 
-Run `pannonico create-signing-keys` in Pro to configure site signing.
-**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
-storage outside the project.** Use `-n` to reuse existing keys without a
-prompt or `-y` to replace them. Both flags create a pair if neither file exists.
+Use native Pro to generate keys and import them from a directory containing
+`pannonico-key` and `pannonico-key.pub`. Back up the home original securely.
+Import requires `pannonico.yaml` in the current directory. It adds `/.keys/`
+to `.gitignore` and asks separately about replacing keys and enabling automatic
+signing. Use `-y` to approve changes or `-n` to fail if any input is needed.
+Only a native terminal can unlock a passphrase-protected pair.
 
-Answering **no** validates the existing pair and updates `pannonico.yaml`.
-An incomplete or invalid pair prevents reuse. Setup adds `/.signing-keys/`
-to `.gitignore`. The next signed build publishes the public key and manifest.
-
-Both Pro targets provide `pannonico signing-dns [--config PATH] [root]`.
-It validates enabled signing and the configured OpenSSH Ed25519 key pair,
-requires a DNS hostname in `site.url`, and prints one copyable `_pannonico`
-TXT line. It does not modify DNS. Free returns capability status `4`.
+Import updates the public file in dedicated output and re-signs an existing
+manifest on rotation. `keys sign` signs the planned files already present
+using `.keys/`. Use automatic signing for project-root output.
+`keys --help` shows the proposed TXT record when the public key and DNS
+hostname in `site.url` are available. Pannonico never changes DNS.
 See [Signed Resources v1](signed-resources-v1.md).
 
 ## Serve a finished site
@@ -59,11 +60,17 @@ with a directory containing only the completed site.
 Relative paths start at the current working directory. Quote a path that
 contains spaces.
 
-| Shell | Relative output directory | Absolute output directory |
-| --- | --- | --- |
-| Linux | `pannonico serve "./My Site/dist"` | `pannonico serve "/home/ana/My Site/dist"` |
-| macOS | `pannonico serve "./My Site/dist"` | `pannonico serve "/Users/ana/My Site/dist"` |
-| Windows PowerShell | `pannonico serve ".\My Site\dist"` | `pannonico serve "C:\Sites\My Site\dist"` |
+Each example gives a relative path first, followed by an absolute path.
+
+- **Linux**
+  - `pannonico serve "./My Site/dist"`
+  - `pannonico serve "/home/ana/My Site/dist"`
+- **macOS**
+  - `pannonico serve "./My Site/dist"`
+  - `pannonico serve "/Users/ana/My Site/dist"`
+- **Windows PowerShell**
+  - `pannonico serve ".\My Site\dist"`
+  - `pannonico serve "C:\Sites\My Site\dist"`
 
 Put `--host` and `--port` before the directory to change the listening address.
 For example, `pannonico serve --port 8080 public` serves `public` on port

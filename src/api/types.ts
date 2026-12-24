@@ -98,12 +98,6 @@ export interface ManualOptions extends RootOptions {
   eject?: boolean
 }
 
-/** Experimental Signed Resources DNS helper options; requires Pro. */
-export interface SigningDnsOptions extends RootOptions {
-  /** Select the project configuration containing the signing keys and site URL. */
-  config?: string
-}
-
 /** Capability discovery accepts only its existing help flag. */
 export interface CapabilitiesOptions {
   /** Display capability command help. */
@@ -117,8 +111,7 @@ export type HelpTopic =
   | 'scaffold'
   | 'manual'
   | 'mcp'
-  | 'create-signing-keys'
-  | 'signing-dns'
+  | 'keys'
   | 'capabilities'
 
 /** Process closure. A signal termination has a null exitCode. */

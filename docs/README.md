@@ -18,6 +18,8 @@ directly to the relevant contract.
 9. [LSP](lsp/README.md) - use editor navigation and diagnostics.
 10. [Reference](reference/README.md) - look up commands, diagnostics, and
     report fields.
+11. [Signed Resources](reference/signed-resources-v1.md) - import signing keys,
+    sign a build and check the files Firefox loaded.
 
 See [Sustainable Commercial License 1.0](license.md) for the Free turnover threshold, Pro rights, and the terms that apply to earlier betas.
 

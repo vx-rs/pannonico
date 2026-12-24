@@ -754,67 +754,30 @@ test('Expect the WASI host to run preview1 with inherited stream descriptors and
   assert.deepEqual(imports, { wasi_snapshot_preview1: { test: true } })
 })
 
-// Key creation and reuse must have identical host access.
-test('Expect signing key setup to forward both overwrite choices and grant only the selected project', async () => {
-  const root = mkdtempSync(join(TEST_TEMP_ROOT, 'pannonico-keys-host-'))
+test('Expect keys to expose only a signing project and never the home key store', async () => {
+  const root = mkdtempSync(join(TEST_TEMP_ROOT, 'pannonico-sign-'))
   try {
-    for (const flag of ['-y', '-n']) {
-      const invocation = await prepareWasiInvocation([
-        'create-signing-keys',
-        flag,
-        root,
-      ])
-      assert.deepEqual(invocation.args, [
-        'create-signing-keys',
-        flag,
-        '/project',
-      ])
-      assert.deepEqual(invocation.preopens, { '/project': root })
+    for (const args of [
+      ['keys', 'generate'],
+      ['keys', 'import', root],
+      ['keys', '--help'],
+    ]) {
+      assert.deepEqual(
+        (await prepareWasiInvocation(args, { cwd: root })).preopens,
+        {},
+      )
     }
-    await assert.rejects(
-      prepareWasiInvocation(['create-signing-keys', '-y', '']),
-      /root cannot be empty/,
-    )
-    const help = await prepareWasiInvocation(['create-signing-keys', '--help'])
-    assert.deepEqual(help.preopens, {})
-  } finally {
-    rmSync(root, { force: true, recursive: true })
-  }
-})
-
-// Signing uses the same single-root grant as builds; help must not touch a missing root.
-test('Expect the WASI host to map signing-dns config and root while keeping help filesystem-free when preparing the selected runtime invocation', async () => {
-  const root = mkdtempSync(join(TEST_TEMP_ROOT, 'pannonico-signing-host-'))
-  try {
-    const invocation = await prepareWasiInvocation([
-      'signing-dns',
-      '--config',
-      join(root, 'custom.yaml'),
-      root,
-    ])
-    assert.deepEqual(invocation.args, [
-      'signing-dns',
-      '--config',
-      '/project/custom.yaml',
-      '/project',
-    ])
+    const invocation = await prepareWasiInvocation(['keys', 'sign', root])
+    assert.deepEqual(invocation.args, ['keys', 'sign', '/project'])
     assert.deepEqual(invocation.preopens, { '/project': root })
+    await assert.rejects(prepareWasiInvocation(['keys', 'sign', '']))
+    writeFileSync(join(root, 'pannonico.yaml'), 'version: 1\n')
     assert.deepEqual(
-      (
-        await prepareWasiInvocation([
-          'signing-dns',
-          '--help',
-          join(root, 'missing'),
-        ])
-      ).preopens,
-      {},
-    )
-    await assert.rejects(
-      prepareWasiInvocation(['signing-dns', '--data', root]),
-      /unknown signing-dns option/,
+      (await prepareWasiInvocation(['keys', '--help'], { cwd: root })).preopens,
+      { '/project': root },
     )
   } finally {
-    rmSync(root, { force: true, recursive: true })
+    rmSync(root, { recursive: true, force: true })
   }
 })
 

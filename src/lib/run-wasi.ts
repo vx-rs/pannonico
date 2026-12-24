@@ -148,7 +148,7 @@ const SCAFFOLD_FLAGS = new Set([
  * scaffold, signing commands and MCP receive one real, non-root directory
  * at `/project`; a positional build file uses its parent and guest file
  * identity. Manual ejection and scaffold require that directory to exist
- * before host preparation. Manual, MCP and signing help open nothing.
+ * before host preparation. Keys help may read the current project for its public DNS record.
  * The host rejects symlinked project roots and escaping paths before starting WASI.
  *
  * @param {string[]} rawArguments Product command arguments.
@@ -216,16 +216,30 @@ export const prepareWasiInvocation = async (
       preopens: { [GUEST_PROJECT]: realSelected },
     }
   }
-  if (
-    command !== 'build' &&
-    command !== 'scaffold' &&
-    command !== 'signing-dns' &&
-    command !== 'create-signing-keys'
-  ) {
-    return { args, env, preopens: {} }
+  const keysHelp =
+    (command === 'keys' &&
+      (args.length === 1 ||
+        (args.length === 2 && ['--help', '-h'].includes(args[1]!)))) ||
+    (command === 'help' && args.length === 2 && args[1] === 'keys')
+  const signing = command === 'keys' && args[1] === 'sign'
+  if (keysHelp) {
+    // Do not expose a directory solely because the user asked for generic help.
+    const project = await (options.lstat ?? lstat)(
+      path.resolve(cwd, 'pannonico.yaml'),
+    ).catch(() => undefined)
+    if (!project?.isFile?.()) return { args, env, preopens: {} }
   }
-
-  const parsed = parseProjectCommand(command, args.slice(1))
+  if (command !== 'build' && command !== 'scaffold' && !signing && !keysHelp)
+    return { args, env, preopens: {} }
+  if (
+    signing &&
+    (args.length > 3 || args[2] === '' || args[2]?.startsWith('-'))
+  )
+    throw new Error('keys sign accepts one optional project root')
+  const parsed =
+    command === 'build' || command === 'scaffold'
+      ? parseProjectCommand(command, args.slice(1))
+      : { help: false, root: signing ? args[2] : undefined, tokens: [] }
   if (parsed.help) {
     return { args, env, preopens: {} }
   }
@@ -262,7 +276,13 @@ export const prepareWasiInvocation = async (
     ? `${GUEST_PROJECT}/${path.basename(realSelected)}`
     : GUEST_PROJECT
 
-  const guestArguments: string[] = [command]
+  if (keysHelp || signing)
+    return {
+      args: signing ? ['keys', 'sign', GUEST_PROJECT] : args,
+      env,
+      preopens: { [GUEST_PROJECT]: realRoot },
+    }
+  const guestArguments: string[] = [command!]
   for (const token of parsed.tokens) {
     if (typeof token === 'string') {
       guestArguments.push(token)
@@ -337,15 +357,7 @@ export const runWasiExecutable = async (
         module as WebAssembly.Module,
         imports as WebAssembly.Imports,
       )
-  // WASI preview1 cannot set Unix file modes. Limit access during the
-  // synchronous guest call so a private key is owner-only from creation.
-  if (invocation.args[0] !== 'create-signing-keys') return wasi.start(instance)
-  const previous = process.umask(0o077)
-  try {
-    return wasi.start(instance)
-  } finally {
-    process.umask(previous)
-  }
+  return wasi.start(instance)
 }
 
 // Argument parsing
@@ -517,12 +529,12 @@ const validateScaffoldPathComponents = async (
  * filesystem-free. It preserves option order, marks paths for translation, distinguishes an omitted
  * root from an explicit empty root, and rejects unsafe grammar before filesystem or WASI work.
  *
- * @param {"build" | "scaffold" | "signing-dns" | "create-signing-keys"} command Supported project command.
+ * @param {"build" | "scaffold"} command Supported project command.
  * @param {string[]} args Arguments following the command.
  * @returns {{help: boolean, root: string | undefined, tokens: Array<string | {name: string, value: string}>}} Parsed role assignment and guest-visible option tokens.
  */
 const parseProjectCommand = (
-  command: 'build' | 'scaffold' | 'signing-dns' | 'create-signing-keys',
+  command: 'build' | 'scaffold',
   args: ReadonlyArray<string>,
 ): ParsedProjectCommand => {
   const tokens: Array<string | PathToken> = []
@@ -544,10 +556,7 @@ const parseProjectCommand = (
     }
     const equals = argument.startsWith('--') ? argument.indexOf('=') : -1
     const name = equals < 0 ? argument : argument.slice(0, equals)
-    if (
-      (command === 'build' && VALUE_OPTIONS.has(name)) ||
-      (command === 'signing-dns' && name === '--config')
-    ) {
+    if (command === 'build' && VALUE_OPTIONS.has(name)) {
       const value = equals < 0 ? args[index + 1] : argument.slice(equals + 1)
       if (typeof value !== 'string' || value === '') {
         throw new Error(`option ${JSON.stringify(name)} requires a value`)
@@ -566,9 +575,7 @@ const parseProjectCommand = (
       tokens.push(argument)
     } else if (
       (command === 'build' && BUILD_FLAGS.has(name)) ||
-      (command === 'scaffold' && SCAFFOLD_FLAGS.has(name)) ||
-      (command === 'create-signing-keys' &&
-        (argument === '-y' || argument === '-n'))
+      (command === 'scaffold' && SCAFFOLD_FLAGS.has(name))
     ) {
       tokens.push(argument)
     } else if (argument.startsWith('-')) {

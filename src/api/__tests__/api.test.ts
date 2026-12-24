@@ -204,10 +204,6 @@ describe('Expect the binary API to preserve CLI arguments', () => {
         api.manual({ eject: true, help: false }),
         ['manual', '--eject=true', '--help=false'],
       ],
-      [
-        api.signingDns({ config: '--help', help: true }),
-        ['signing-dns', '--config', '--help', '--help'],
-      ],
       [api.capabilities({ help: true }), ['capabilities', '--help']],
       [api.version(), ['--version']],
       [api.help('build'), ['help', 'build']],

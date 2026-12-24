@@ -63,17 +63,10 @@ the build while leaving the output directory alone. Use `beautify: true` for
 readable HTML or `minify: true` for compact output. If the command fails,
 `PannonicoError.result` gives you the exit status and diagnostics.
 Other exports include `scaffold`, `manual`, `capabilities`, `version`, `help`,
-`signingDns`, `watch`, and `mcp`.
+`watch`, and `mcp`.
 
 See the [programmatic API manual](documentation/user-manual/programmatic-api.md)
 for all commands, flag mappings, errors, reports, and watch/MCP process handles.
-
-## Site signing with Pro (experimental)
-
-Run `pannonico create-signing-keys` in Pro to configure site signing.
-**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
-storage outside the project.** Use `-n` to reuse existing keys without a
-prompt or `-y` to replace them. Both flags create a pair if neither file exists.
 
 ## Documentation
 

@@ -6,8 +6,7 @@ or runtime.
 1. [Capabilities and editions](capabilities-and-editions.md) - compiled
    capability discovery and the Free/Pro boundary.
 2. [Free versus Pro](free-vs-pro.md) - product-level comparison.
-3. [Pro capabilities](pro-capabilities.md) - remote data, Rich Markdown, CSS inlining, and the shared
-   native page-worker contract used alongside those features.
-
+3. [Pro capabilities](pro-capabilities.md) - remote data, Rich Markdown, CSS inlining,
+   experimental resource signing and native page workers.
 
 Use `pannonico capabilities` to inspect the exact binary being run.

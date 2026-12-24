@@ -26,7 +26,6 @@ import {
   mcp,
   PannonicoError,
   scaffold,
-  signingDns,
   version,
   watch,
 } from 'pannonico'
@@ -133,7 +132,6 @@ try {
   assert.ok((await version()).stdout.includes(`(${EDITION},`))
   assert.ok((await capabilities()).stdout.includes('html-generation'))
   assert.ok((await help('build')).stdout.length > 0)
-  assert.ok((await signingDns({ help: true })).stdout.length > 0)
   await scaffold({ root: leaf, min: true }, execution)
   await mkdir(path.join(root, 'pages'))
   await mkdir(path.join(root, 'input'))
@@ -215,7 +213,7 @@ try {
   assert.equal(minified, '<!doctype html><html><body>Initial API</body></html>')
   if (EDITION === 'free') {
     await assert.rejects(
-      signingDns({ root }),
+      help('keys', { cwd: root }),
       error => error instanceof PannonicoError && error.result?.exitCode === 4,
     )
   } else {
@@ -226,7 +224,7 @@ try {
       'version: 1\npaths:\n  data: input\nsite:\n  url: https://example.com\nsigning:\n  enabled: true\n  privateKey: key\n  publicKey: key.pub\n',
     )
     assert.match(
-      (await signingDns({ root })).stdout,
+      (await help('keys', { cwd: root })).stdout,
       /_pannonico\.example\.com/,
     )
   }

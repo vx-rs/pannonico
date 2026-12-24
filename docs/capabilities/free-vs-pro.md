@@ -47,7 +47,7 @@ The governing rule is:
 
 - **Category**: Output; **Functionality**: Deterministic sitemap generation; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Both editions and native/WASI targets publish the same `sitemap.xml` for the same rendered routes.
 
-- **Category**: Output; **Functionality**: Opt-in Signed Resources; **Free**: No; **Pro**: Yes; **Availability and product boundary**: Pro signs hashes of finished files with Ed25519; Free rejects an enabled request. Both Pro targets can sign when keys are readable.
+- **Category**: Output; **Functionality**: Opt-in Signed Resources; **Free**: No; **Pro**: Yes; **Availability and product boundary**: Pro signs hashes of finished files with Ed25519; Free rejects an enabled request. Native Pro can generate, import and unlock keys. Pro WASI can sign with unencrypted keys inside the project.
 
 - **Category**: Output; **Functionality**: HTML validation; **Free**: Yes; **Pro**: Yes; **Availability and product boundary**: Validation is a correctness feature.
 

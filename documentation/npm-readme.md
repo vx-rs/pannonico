@@ -21,7 +21,7 @@ On December 3, 2026, a native development build of Pannonico Free and Hugo
 0.171.0 built **10,000-page sites** on an AMD Ryzen 9 9950X running Linux under
 WSL2. Each cell shows **wall time / peak resident memory** in seconds and MiB,
 using the median of three runs after one warm-up. The Turbo column shows
-the direct-write mode measured under its original name, `--nitro`.
+the direct-write mode now available as `pannonico build --turbo`.
 
 | Fixture       | Destination |        Pannonico |            Turbo |     Hugo 0.171.0 |
 |---------------|-------------|-----------------:|-----------------:|-----------------:|
@@ -138,7 +138,7 @@ reference]
 
 The npm launcher selects a native binary for Linux, Windows, or macOS on x64 or
 arm64. The native macOS minimum is 13 Ventura. Run `pannonico --version` to see
-the edition and runtime target.
+the edition and runtime target. The public npm package includes Pannonico Free.
 
 When no native package matches your OS or CPU, the launcher runs the bundled
 WebAssembly module under Node.js using WASI. It also falls back if the optional

@@ -81,7 +81,7 @@ prompting and eligibility.
 ## Signed output
 
 When Pro signing is enabled, Pannonico writes the ordinary finished resources
-into the same private stage, adds the normalized fallback public key, hashes
+into the same private stage, adds the normalized public key, hashes
 the staged resource bytes, then signs and writes `pannonico-integrity.json`
 last. The manifest is excluded from its own hash list. Both metadata files go
 through the existing stage verification and publication path. A collision with
@@ -91,6 +91,13 @@ rejected because replacing the tree would remove them. A JSON report path that
 would overlap signed output is rejected rather than changing signed bytes.
 The [v1 protocol](../reference/signed-resources-v1.md) defines the exact
 manifest and deployment paths.
+
+In dedicated output, `pannonico keys import` can publish the public key
+before the first build. For a rotation it re-signs the existing manifest
+without changing page or asset hashes. Use `pannonico keys sign` to sign
+the current planned files after an unsigned build. A new unsigned build may
+remove both metadata files. With `paths.output: .` only a signed build
+publishes metadata.
 
 ## Pass-through bytes
 

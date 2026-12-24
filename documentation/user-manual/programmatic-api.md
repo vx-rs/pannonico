@@ -111,15 +111,16 @@ await scaffold({ root: './new-site', min: true })
 await manual({ root: './new-site', eject: true })
 ```
 
-`signingDns(options?, execution?)` accepts `SigningDnsOptions`: `root`,
-`config`, and `help`. It returns the experimental Pro signing helper's TXT-record
-output and does not modify DNS.
+With Pro, `(await help('keys')).stdout` includes the proposed DNS TXT record
+when the project has a key pair and a DNS hostname in `site.url`. For an
+encrypted key, run the native CLI in a terminal. The Node.js `build()` call
+cannot prompt for a passphrase.
 
 `capabilities(options?, execution?)` accepts `CapabilitiesOptions` with `help`.
 Its stdout contains the exact binary's textual capability list.
 `version(execution?)` returns version/edition/target output.
 `help(topic?, execution?)` accepts any `HelpTopic`: `build`, `watch`, `scaffold`,
-`manual`, `mcp`, `create-signing-keys`, `signing-dns`, or `capabilities`; omit the topic for root help.
+`manual`, `mcp`, `keys`, or `capabilities`; omit the topic for root help.
 
 ## Watch and MCP processes
 

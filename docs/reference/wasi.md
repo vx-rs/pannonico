@@ -36,15 +36,11 @@ native Pannonico executable or another static HTTP server. For Vite projects,
 build the frontend on the host first and keep its output and manifest inside
 the project. Use `pannonico --version` to see which target your launcher chose.
 
-Pro WASI supports `create-signing-keys` in the selected project. The npm
-launcher uses an owner-only creation mask during setup on Unix. With a
-custom WASI host, restrict access to the private key on the host filesystem.
-
-Pro WASI can sign a site when its OpenSSH key files are visible inside the
-existing preopen. Relative signing paths resolve from the selected config file;
-paths outside the preopen cannot be read by the WASI process. No host key agent
-or passphrase prompt is involved. The `signing-dns` command uses those same
-readable files.
+Use native Pro for `keys generate`, `keys import` and hidden passphrase
+prompts. Pro WASI can build signed sites and run `keys sign` with an
+unencrypted pair inside its project preopen. Relative signing paths resolve
+from the selected config file. Run `keys --help` in the project for DNS
+guidance. The guest cannot read the home key store.
 
 WASI can load `--data` only when the selected directory remains inside its one
 preopen. Neither edition exposes `--data-url` on WASI. Configured `data.urls`

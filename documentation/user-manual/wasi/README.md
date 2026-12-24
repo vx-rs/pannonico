@@ -34,6 +34,10 @@ preopen, including local `--data` inputs. The host recognizes `--data-url`
 syntax, but both WASI editions reject native-only remote data. Native-only
 commands return Pannonico exit status `4`.
 
+With Pro, `keys sign` can use an unencrypted pair inside the selected
+project. Use the native CLI to generate or import keys and to unlock
+passphrase-protected keys. See [Signed Resources](../../../docs/reference/signed-resources-v1.md).
+
 The WASI host does not create a missing scaffold root. Create the directory
 before a forced or automatic-fallback scaffold command:
 

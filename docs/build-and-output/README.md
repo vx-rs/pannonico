@@ -11,6 +11,7 @@ files:
 6. [Dry runs](dry-run.md)
 7. [Site output and promotion](site-output.md)
 8. [Sitemap generation](sitemap.md)
+9. [Sign finished site files and verify them in Firefox](../reference/signed-resources-v1.md)
 
 The default build verifies staged output before promotion. For a disposable directory, `build --turbo` writes in place and can leave partial files if interrupted.
 

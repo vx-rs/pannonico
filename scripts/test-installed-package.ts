@@ -73,7 +73,7 @@ const runInstalledNode = async (
   options: InstalledCommandOptions = {},
 ): Promise<InstalledCommandResult> => {
   return new Promise<InstalledCommandResult>((resolve, reject) => {
-    execFile(
+    const child = execFile(
       process.execPath,
       nodeArguments,
       {
@@ -124,6 +124,7 @@ const runInstalledNode = async (
         }
       },
     )
+    child.stdin?.end()
   })
 }
 
@@ -510,48 +511,84 @@ export const testInstalledPackage = async (
         path.join(relativeSite, 'pannonico.yaml'),
         'version: 1\nsite:\n  url: https://example.com\nsitemap:\n  enabled: false\nsigning:\n  enabled: true\n  privateKey: key\n  publicKey: key.pub\n',
       )
+      const context = {
+        cwd: relativeSite,
+        environment: {
+          ...environment,
+          HOME: operationRoot,
+          USERPROFILE: operationRoot,
+        },
+      }
       const nativeDNS = await runInstalledCLI(
         installRoot,
-        ['signing-dns', 'relative-site'],
-        { cwd: operationRoot, environment },
+        ['keys', '--help'],
+        context,
       )
       const wasiDNS = await runInstalledCLI(
         isolatedInstall,
-        ['signing-dns', 'relative-site'],
-        { cwd: operationRoot, environment },
+        ['keys', '--help'],
+        context,
       )
       assert.match(nativeDNS.stdout, /_pannonico\.example\.com/)
-      assert.equal(wasiDNS.stdout, nativeDNS.stdout)
-
-      // Reuse across native and WASI must preserve the published identity.
-      const publicFile = path.join(relativeSite, '.signing-keys/id_ed25519.pub')
+      assert.equal(nativeDNS.stdout, wasiDNS.stdout)
+      await runInstalledCLI(
+        installRoot,
+        ['build', '--html-validation', 'off'],
+        context,
+      )
+      await runInstalledCLI(installRoot, ['keys', 'generate'], context)
+      const source = path.join(
+        operationRoot,
+        '.pannonico',
+        'keys',
+        'example.com',
+      )
+      const notice = await runInstalledCLI(
+        installRoot,
+        ['keys', 'import', '-y', source],
+        context,
+      )
+      assert.match(notice.stdout, /Re-signed/)
+      const help = await runInstalledCLI(
+        installRoot,
+        ['keys', '--help'],
+        context,
+      )
+      assert.equal(
+        notice.stdout.trim().split('\n').at(-1),
+        help.stdout.trim().split('\n').at(-1),
+      )
+      await runInstalledCLI(
+        installRoot,
+        ['keys', 'import', '-n', source],
+        context,
+      )
+      const publicKey = await readFile(
+        path.join(source, 'pannonico-key.pub'),
+        'utf8',
+      )
       for (const target of [installRoot, isolatedInstall]) {
-        await runInstalledCLI(
-          target,
-          ['create-signing-keys', '-y', 'relative-site'],
-          { cwd: operationRoot, environment },
+        await runInstalledCLI(target, ['keys', 'sign'], context)
+        assert.equal(
+          await readFile(
+            path.join(relativeSite, 'dist/pannonico-key.pub'),
+            'utf8',
+          ),
+          publicKey,
         )
-        const created = await readFile(publicFile, 'utf8')
-        assert.match(created, /^ssh-ed25519 /)
-        // Remove the paths so a no-op reuse command cannot pass this check.
-        await writeFile(
-          path.join(relativeSite, 'pannonico.yaml'),
-          'version: 1\nsite:\n  url: https://example.com\n',
-        )
-        const other = target === installRoot ? isolatedInstall : installRoot
-        await runInstalledCLI(
-          other,
-          ['create-signing-keys', '-n', 'relative-site'],
-          { cwd: operationRoot, environment },
-        )
-        assert.equal(await readFile(publicFile, 'utf8'), created)
-        const dns = await runInstalledCLI(
-          other,
-          ['signing-dns', 'relative-site'],
-          { cwd: operationRoot, environment },
-        )
-        assert.match(dns.stdout, /_pannonico\.example\.com/)
       }
+      await assert.rejects(
+        runInstalledCLI(isolatedInstall, ['keys', 'generate'], context),
+        /native Pannonico Pro/,
+      )
+    } else {
+      await assert.rejects(
+        runInstalledCLI(installRoot, ['keys', 'sign'], {
+          cwd: relativeSite,
+          environment,
+        }),
+        /signed-resources/,
+      )
     }
   } finally {
     await rm(operationRoot, { force: true, recursive: true })

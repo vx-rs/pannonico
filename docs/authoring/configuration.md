@@ -26,8 +26,8 @@ sitemap:
 # Experimental Pro signing; requires further testing.
 signing:
   enabled: true
-  privateKey: ~/.config/pannonico/keys/example.com
-  publicKey: ~/.config/pannonico/keys/example.com.pub
+  privateKey: .keys/pannonico-key
+  publicKey: .keys/pannonico-key.pub
 
 paths:
   pages: pages
@@ -141,14 +141,18 @@ See [`markdown.md`](markdown.md) for syntax and scope.
 
 Asset signing (Signed Resources) is experimental and requires further testing.
 
-Run `pannonico create-signing-keys` in Pro to configure site signing.
-**Copy the unencrypted private key `.signing-keys/id_ed25519` to secure
-storage outside the project.** Use `-n` to reuse existing keys without a
-prompt or `-y` to replace them. Both flags create a pair if neither file exists.
+Run `pannonico keys generate` in native Pro. **Back up the unencrypted
+private key `pannonico-key` in secure storage outside the computer.**
+From the directory containing `pannonico.yaml`, run
+`pannonico keys import ~/.pannonico/keys/example.com` with your identifier.
+Import protects the project copy in `.keys/` and offers to enable automatic
+signing. Run `pannonico build` with signing enabled, or use
+`pannonico keys sign` on trusted output after building. Run
+`pannonico keys --help` in the project to see the DNS TXT record.
 
 `signing.enabled: true` requests the Pro `signed-resources` capability. Both
 `signing.privateKey` and `signing.publicKey` are required then. They name
-dedicated, unencrypted OpenSSH Ed25519 files; key material is never placed in
+dedicated OpenSSH Ed25519 files. Only native Pro can prompt for a passphrase. Key material is never placed in
 YAML or reports. Relative key paths use the selected config file's directory.
 Absolute paths and leading `~/` are also accepted, so keys can live outside
 the project. A signed build rejects a private key selected as a published page or copied site

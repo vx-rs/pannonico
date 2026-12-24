@@ -70,13 +70,13 @@ selected stylesheet, removes the directive, and reports one warning. See
 
 The Pro product selects the Pro runtime at compile time.
 
-Pro native adds explicit Rich Markdown, generic CSS inlining, Signed Resources,
-bounded HTTPS data. It uses the same bounded native page
-scheduler and managed Vite process behavior as Free native.
-Pro WASI retains CSS inlining, Rich Markdown, Signed Resources when both key
-files are readable through its preopen, both pure HTML transformations, and
-`--jobs 1` but
-omits native process, server, live-reload, parallel, remote-data, and watch
+Native Pro adds Rich Markdown, CSS inlining, Signed Resources and bounded
+HTTPS data. It uses the same native page scheduler and managed Vite process
+as Free. Use native Pro for key generation, import and passphrase prompts.
+
+Pro WASI can sign with unencrypted keys inside the selected project.
+It supports CSS inlining, Rich Markdown, both HTML transformations and
+`--jobs 1`. It omits native process, server, live-reload, parallel, remote-data, and watch
 capabilities. A Pro WASI request for `--jobs` greater than one fails with status
 `4` because parallel page work is unavailable on that target. Both Pro targets
 compile the same Rich Markdown plugin set, but base Markdown remains the

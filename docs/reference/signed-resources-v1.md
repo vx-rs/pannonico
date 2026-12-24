@@ -10,29 +10,78 @@ attest to changes made to the live DOM after loading.
 
 ## Set up signing keys
 
-Run `pannonico create-signing-keys` in the project root with Pannonico Pro.
-It creates a dedicated OpenSSH Ed25519 pair in `.signing-keys/`, adds
-`/.signing-keys/` to `.gitignore` and enables signing in `pannonico.yaml`.
+If your site has no `pannonico.yaml`, create it in the project root with
+the single line `version: 1` before importing keys.
 
-**Copy `.signing-keys/id_ed25519` to secure storage outside the project.**
-The private key is unencrypted. Anyone with a copy can sign as your site.
-Keep a backup of the matching `.pub` file so you can restore the pair.
+In a project with `pannonico.yaml`, run native Pannonico Pro. At the site
+identifier prompt, accept the hostname from `site.url` or type a name such
+as `example.com`. You can also generate keys outside a project. Choose another
+identifier if the files already exist.
 
-To use your own pair, copy the unencrypted private key to
-`.signing-keys/id_ed25519` and the public key to `.signing-keys/id_ed25519.pub`.
-Run `pannonico create-signing-keys -n` or answer **no** to replacement.
-Pannonico checks that the keys match and updates the configuration without
-rewriting either key. If one file is missing or the pair is invalid, setup
-stops without changing files. If both files are absent, `-n` creates a pair.
+```text
+$ pannonico keys generate
+Site identifier [example.com]:
+Pannonico signing keys generated in ~/.pannonico/keys/example.com
 
-Answer **yes** or use `-y` to replace both keys. Back up the old pair first.
-After replacement, rebuild the site. If you publish a DNS key, run
-`pannonico signing-dns` and update the TXT record to match.
+Use pannonico keys import ~/.pannonico/keys/example.com to include them in your project
+```
 
-Pannonico's preview server hides `.signing-keys/`. Git ignore rules have
-no effect on files already tracked. Keep keys out of published source
-folders and deploy only the build output. Setup leaves `dist/` alone.
-Run `pannonico build` to publish the public key and manifest.
+**Back up `pannonico-key` in secure storage independent of your computer.**
+The generated OpenSSH Ed25519 private key is unencrypted. Keep both the home
+original and the project copy private. To create a passphrase-protected pair
+instead, use an unused directory and enter a passphrase when prompted.
+
+```sh
+mkdir -p -m 700 ~/.pannonico/keys/example.com
+ssh-keygen -t ed25519 -f ~/.pannonico/keys/example.com/pannonico-key
+```
+
+From the directory containing `pannonico.yaml`, run the following commands.
+Approve the configuration change for automatic signing.
+
+```sh
+pannonico keys import ~/.pannonico/keys/example.com
+pannonico build
+pannonico keys --help
+```
+
+Import checks the matching `pannonico-key.pub`, copies the pair into `.keys/`
+and adds `/.keys/` to `.gitignore`. Git still tracks any previously committed
+files. Pannonico previews hide this directory. On Unix the key directory,
+private key and public key use modes `0700`, `0600` and `0644` respectively.
+On Windows, Pannonico limits the key directory to the current user with an access control list.
+You can restore a fresh checkout by importing the saved pair again.
+
+Declining replacement cancels import. Declining only the YAML edit leaves
+the imported pair available for manual signing. If automatic signing already
+uses another pair, the next build will still use those configured keys.
+`-y` approves changes and overwrites. It still requires any passphrase.
+`-n` fails without changes whenever a question or passphrase is necessary.
+Native Pro asks for passphrases without echoing them. Watch can prompt again
+on rebuild. WASI can sign with project-accessible unencrypted keys only.
+
+Import publishes the normalized public file in `paths.output` (default
+`dist/`). A public key alone cannot verify a site. With automatic signing
+off, run `pannonico keys sign [project-root]` after building to sign the
+current bytes of the planned output files using `.keys/`. Only sign trusted
+output. Keep the matching sources and any production Vite manifest and
+artifacts available. This step does not render pages or fetch data. For a subpath such
+as `/docs/`, include `<meta name="pannonico-integrity" content="/docs/pannonico-integrity.json">`
+in the HTML before manual signing. A later unsigned build may remove both
+metadata files. For additive output (`paths.output: .`), import defers
+publication to an automatically signed build because targets must be absent.
+
+**Rotate without rebuilding.** To replace key A with B, generate B under
+another identifier such as `example.com-next`. Run
+`pannonico keys import ~/.pannonico/keys/example.com-next` and approve
+replacement. Import verifies the existing v1 manifest against the published
+key and checks the previous project public key when available. Without a
+project key, this establishes only internal consistency. Import replaces
+the public-key hash and re-signs the manifest, preserving every other hash.
+Any changed page or asset will still fail verification. Rebuild from trusted
+sources if the old metadata is invalid. Deploy both metadata files together
+and update the DNS TXT record with the printed line. Cached old records can
+cause temporary failures until they expire.
 
 ## Output files
 
@@ -47,7 +96,7 @@ A signed site contains two files at its output root:
 Every generated or copied build resource is hashed after its final
 transformation. The hash is the lowercase hexadecimal SHA-256 of its exact
 published bytes. This includes HTML, scripts, styles, images, fonts, copied
-files, Vite output, sitemap, and the fallback public key. Files outside the
+files, Vite output, sitemap, and the published public key. Files outside the
 current build plan and a requested JSON build report are not site resources.
 
 The manifest has exactly these fields:
@@ -96,9 +145,9 @@ re-signs on every source change. Refresh signed preview pages manually after
 a successful build. Unsigned previews
 retain automatic reload.
 
-## DNS key and local fallback
+## DNS key and Firefox verification
 
-`pannonico signing-dns [--config PATH] [root]` prints one owner and TXT value:
+Run `pannonico keys --help` from the project to see the proposed TXT record.
 
 ```text
 _pannonico.example.com. IN TXT "v=PAN1; alg=ed25519; key=<padded Base64 of 32 raw Ed25519 public-key bytes>"
@@ -113,19 +162,43 @@ fields with surrounding ASCII spaces removed. Require each of `v=PAN1`,
 `alg=ed25519`, and `key` exactly once. Unrelated TXT records are not keys;
 malformed or conflicting Pannonico records are failures.
 
-For a named host outside the add-on's preferences list, the Firefox verifier
-requires a DNSSEC-validated Pannonico TXT key before requesting the manifest.
-When the resolver finds no Pannonico key, verification is skipped and the
-popup shows **Not verified**. A resolver or validation error stops verification
-with a failure before the extension requests either file.
+Open the Firefox toolbar popup and select **Settings**, or open the add-on's
+preferences. Save and reload the page. The extension checks the loaded HTML
+and resources. **Failed files** shows observed paths and causes. Unloaded
+pages are outside the check.
 
-For a host listed in Firefox add-on preferences, the extension skips DNS and
-uses `pannonico-key.pub` from the manifest directory. `localhost` is listed
-by default. It can be removed, and other hostnames and IP addresses can be
-added explicitly. The extension checks the manifest signature, the key file's
-hash, and loaded resource hashes. Successful local-key verification shows
-**Locally consistent**. Someone who can replace the site can replace its key
-and manifest together.
+- **Both** (default) requires the DNSSEC-authenticated key and the site's
+  `pannonico-key.pub` to match. It also checks the public file's signed hash.
+- **DNS only** authenticates the manifest with DNSSEC and skips the public file.
+- **Local only** skips the extension's DNS lookup, even on a public site.
+  It uses the public file beside the manifest. Success is yellow
+  (**Locally consistent**). Anyone able to replace the site can replace both
+  files. As the global choice it may request metadata on every accessible site.
+
+Both DNS modes use Google Public DNS for named hosts. A missing record leaves
+the site unverified. Resolver failures and mismatched keys fail verification.
+Neither mode falls back to Local only. For localhost or IP addresses use
+Local only. Its list initially contains `localhost` and can be cleared.
+
+**One domain or expression per line.** For example, enter these rules under
+**Local only**.
+
+```text
+example.com
+/[A-Z]\.rs/
+/.*\.internal\.example/
+```
+
+Complex regular expressions may slow down the extension. Use simple patterns when possible.
+
+Literal entries and slash-delimited JavaScript expressions match the whole
+hostname case-insensitively across ports. Omit flags. Use the browser's
+ASCII form for internationalized names in patterns. The second rule matches
+`a.rs` and `B.rs`, but excludes `ab.rs`. Exact hosts win over expressions,
+then the global choice applies if no rule matches. Listing
+`public.internal.example` under **DNS only** overrides the last pattern
+and exposes that hostname to the resolver. Patterns matching different modes
+for the same host stop verification before any lookup.
 
 The manifest never selects the trusted DNS key. Both file requests stay on
 the visited origin, including its port, and in the selected manifest
