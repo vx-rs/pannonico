@@ -6,40 +6,57 @@ Every entry in this section starts with **CLI**, **LSP**, or **CLI and LSP**.
 An independent release moves only its selected track's entries into that
 track's version subsection.
 
-- **CLI**. Use Pro `pannonico keys generate` to keep a home original,
-  `keys import` to install the pair in `.keys/` and `keys sign` to sign
-  existing output. Import can enable automatic signing and rotate signed
-  metadata without rebuilding. Native Pro can prompt for passphrases.
-  Back up the private key securely. Use `keys --help` or `help('keys')`
-  in Node.js to see DNS guidance.
-- **CLI**. Replace `pannonico build --nitro` with `pannonico build --turbo`
-  in scripts. The CLI rejects the old flag. In Node.js, replace `nitro: true`
-  with `turbo: true`. JavaScript ignores the old option and uses the default
-  staged build.
-- **CLI and LSP**. Build with Go 1.27.5 and parse Markdown with Goldmark
-  2.2.1. Keep inline code in image descriptions, including literal template
-  examples. Multiline code in those descriptions now uses spaces between lines.
-- **CLI**. Highlight Pro Markdown code fences with Chroma 3.1.1. Expand
-  abbreviations after inline formatting and keep image descriptions readable
-  when they contain a defined abbreviation.
-- **CLI**. Keep structured diagnostics and their text equivalents available to
-  MCP clients when page inspection, rendering or publication fails with MCP
+## 0.9.0
+
+### CLI
+
+- **Breaking change.** Replace `pannonico build --nitro` with
+  `pannonico build --turbo`. The CLI rejects the old flag. In Node.js,
+  replace `nitro: true` with `turbo: true`. JavaScript ignores the old
+  option and uses the default staged build.
+- **Breaking change.** In Pro, run `pannonico keys --help` from the project
+  directory instead of `pannonico signing-dns` to see the proposed DNS TXT
+  record. In Node.js, replace `signingDns()` with `help('keys')` and remove
+  imports of `SigningDnsOptions`. Use `help('keys', { cwd: projectRoot })`
+  to select a project. The helper reads its `pannonico.yaml` and no longer
+  accepts a custom configuration path.
+- Preview a finished site with native `pannonico serve [directory]`.
+  It defaults to `dist` and streams signed and unsigned files from disk
+  without rebuilding or injecting a reload script.
+- Manage experimental site signing with Pro. Native `pannonico keys generate`
+  creates an unencrypted key pair under `~/.pannonico/keys/`. Back up the
+  private key securely. Use native `keys import` to copy a pair into
+  `.keys/`, optionally enable automatic signing or rotate signed metadata
+  without rebuilding. Native Pro can prompt for passphrases.
+- Run `pannonico keys sign` to sign existing files in a dedicated output
+  directory. WASI supports manual signing with unencrypted project keys.
+- Build with Go 1.27.5 and parse Markdown with Goldmark 2.2.1. Preserve
+  inline code in image descriptions, including literal template examples.
+  Multiline code in those descriptions now uses spaces between lines.
+- Highlight Pro Markdown code fences with Chroma 3.1.1. Expand abbreviations
+  after inline formatting and keep image descriptions readable when they
+  contain a defined abbreviation.
+- Keep structured diagnostics and their text equivalents available to MCP
+  clients when page inspection, rendering or publication fails with MCP
   Go SDK 1.9.1.
-- **CLI**. Generate Vite projects with Vite 8.4.5, TypeScript 7.1.2 and
-  Sass 1.109.0 in the lockfile. Update the npm package and demo build tools
-  for Node.js 24.24.0.
-- **CLI and LSP**. Adopt Sustainable Commercial License 1.0 for new releases.
-  Free use, including commercial work, is available below USD 10,000 in annual
-  business turnover. A paid commercial license is required at or above that
-  amount or to use Pro features.
-- **CLI**. Add native `pannonico serve` to preview a finished site over HTTP.
-  It defaults to `dist` and accepts a relative or absolute output directory.
-  Signed and unsigned files are served as written.
-- **CLI**. Explain which Vite files and scripts scaffolding creates, when
-  dependencies need to be installed, and how build and watch run Vite.
-- **CLI**. Include the license in the installed CLI manual, npm packages and
-  Debian copyright file. Link to the version-matched license from Homebrew and
+- Generate Vite projects with Vite 8.4.5, TypeScript 7.1.2 and Sass 1.109.0
+  in the lockfile. Document the generated files, dependency installation
+  and how build and watch run Vite. Update the npm package and demo build
+  tools for Node.js 24.24.0.
+- Adopt Sustainable Commercial License 1.0. Free use, including commercial
+  work, is available below USD 10,000 in annual business turnover. A paid
+  commercial license is required at or above that amount or for Pro features.
+- Include the license in the installed CLI manual, npm packages and Debian
+  copyright file. Link to the version-matched license from Homebrew and
   WinGet. Name Vladimir Jovanović in the Debian and WinGet metadata.
+
+### LSP
+
+- Build the WASI language server with Go 1.27.5 and use Goldmark 2.2.1
+  for Markdown parsing, including inline code in image descriptions.
+- Adopt Sustainable Commercial License 1.0. Free use, including commercial
+  work, is available below USD 10,000 in annual business turnover. A paid
+  commercial license is required at or above that amount.
 
 ## 0.8.1
 
