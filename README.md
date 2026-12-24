@@ -40,14 +40,13 @@ committed to this Git repository and do not use Git LFS.
 
 ## JavaScript and TypeScript API
 
-Pannonico 0.8.0 adds a typed API that runs the npm package's verified CLI
-binaries.
+The typed API runs the npm package's verified CLI binaries.
 
 Install the package in your project and call it from an ESM script with Node.js
 24 or newer. JavaScript and TypeScript use the same imports:
 
 ```sh
-npm install --save-dev pannonico@^0.8.0
+npm install --save-dev pannonico@^0.9.0
 ```
 
 ```ts
