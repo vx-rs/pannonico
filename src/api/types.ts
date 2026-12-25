@@ -76,6 +76,8 @@ export interface WatchOptions extends Omit<
   port?: number
   /** Ask the binary to open the preview URL in a browser. */
   open?: boolean
+  /** Pipe preview JSON lines to child.stdout and diagnostics to child.stderr. */
+  editorEvents?: boolean
 }
 
 /** Starter selection and overwrite flags, validated by the binary. */

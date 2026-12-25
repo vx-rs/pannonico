@@ -23,13 +23,13 @@ const CLI_PATH = fileURLToPath(new URL('../bin/pannonico.js', import.meta.url))
 /**
  * Starts the package's CLI in a separate Node process. The caller keeps its
  * own signal handlers and can continue working while the binary runs. Finite
- * commands capture output. MCP callers read their own pipes, while watch
- * inherits output. The completion promise settles after the streams close.
+ * commands capture output. MCP and editor event callers drain their own pipes.
+ * Ordinary Watch inherits output. Completion waits for the streams to close.
  */
 export const startProcess = (
   args: readonly string[],
   execution: ExecutionOptions,
-  mode: 'capture' | 'watch' | 'mcp',
+  mode: 'capture' | 'watch' | 'events' | 'mcp',
 ): { child: ChildProcess; completed: Promise<PannonicoResult> } => {
   const env = { ...process.env, ...execution.env }
   for (const [key, value] of Object.entries(env))

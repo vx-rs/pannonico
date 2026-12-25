@@ -17,7 +17,8 @@ import type {
  * Starts the installed native binary's preview server and rebuild loop.
  * The returned process exposes `completed`, which you should observe for
  * startup errors and shutdown. Wait for the server's readiness output before
- * sending requests. Keep the process handle if you need to stop watching.
+ * sending requests. With editorEvents, drain child.stdout for JSON lines and
+ * child.stderr for progress and diagnostics. Keep the handle to stop watching.
  */
 export const watch = (
   options: WatchOptions = {},
@@ -30,8 +31,13 @@ export const watch = (
       ['host', 'host'],
       ['port', 'port'],
       ['open', 'open'],
+      ['editorEvents', 'editor-events'],
     ]),
     ...rootArguments(options, execution),
   ]
-  return startProcess(args, execution, 'watch')
+  return startProcess(
+    args,
+    execution,
+    options.editorEvents ? 'events' : 'watch',
+  )
 }

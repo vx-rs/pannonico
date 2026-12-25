@@ -50,6 +50,7 @@ describe('Expect process invocation to select only the package-local CLI', () =>
   test.each([
     ['capture', ['ignore', 'pipe', 'pipe']],
     ['watch', ['ignore', 'inherit', 'inherit']],
+    ['events', ['ignore', 'pipe', 'pipe']],
     ['mcp', ['pipe', 'pipe', 'pipe']],
   ] as const)('when running in %s mode', async (mode, stdio) => {
     const session = startProcess(['build', '--out=a b'], {}, mode)
@@ -118,7 +119,7 @@ describe('Expect finite output to remain exact until process closure', () => {
     })
   })
 
-  test.each(['watch', 'mcp'] as const)(
+  test.each(['watch', 'events', 'mcp'] as const)(
     'when %s streams belong to the caller',
     async mode => {
       const session = startProcess([mode], {}, mode)

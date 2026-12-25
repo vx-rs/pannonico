@@ -153,10 +153,21 @@ operation when it runs.
 or rejects on spawn failure, nonzero exit, or signal. Observe completion
 immediately. A synchronous Node invocation error can throw before a handle
 exists; asynchronous startup failures reject completion. Neither a returned handle nor a spawn event means the server is
-ready. Watch inherits stdout/stderr and ignores stdin.
+ready. By default, Watch inherits stdout and stderr. It always ignores stdin.
+
+For a native binary with `watch` and `editor-events` revision 1, use
+`watch({ root, editorEvents: true })` to receive UTF-8 JSON lines on
+`session.child.stdout`. Drain `session.child.stderr` concurrently for
+diagnostics and Vite output. The wrapper leaves both streams to you.
+Wait for the `ready` event before opening `origin`. A successful
+`buildFinished` can still be followed by a bind error. After a failed
+rebuild, `stale: true` means the previous site is still being served.
+Check `liveReload` before promising automatic refresh. Signed HTML needs a
+manual refresh. See “Read preview events” in `documentation/reference/cli.md`
+after running `pannonico manual --eject` for the fields and lifecycle.
 
 `WatchOptions` includes the applicable build options and adds `host`, `port`,
-and `open`. It excludes `turbo`, `dryRun`, `data`, and `dataUrls` because the binary
+`open`, and `editorEvents`. It excludes `turbo`, `dryRun`, `data`, and `dataUrls` because the binary
 rejects those in watch. Its positional root must be a directory. Configuration
 rules, including remote-data restrictions, remain binary-owned.
 

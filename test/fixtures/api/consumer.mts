@@ -15,6 +15,7 @@ import {
 import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
+import { createInterface } from 'node:readline'
 import { setTimeout as delay } from 'node:timers/promises'
 
 // External
@@ -118,6 +119,54 @@ const initializeMcp = async (session: PannonicoProcess): Promise<void> => {
   }
 }
 
+/** Read the native stream through the installed launcher. A browser request
+ * immediately after ready verifies the bind. SIGTERM must reach the native
+ * listener and allow its final event through before the launcher exits. */
+const checkEditorWatch = async (root: string): Promise<void> => {
+  const port = await freePort()
+  const { child, completed } = watch({ root, port, editorEvents: true })
+  const observed = completed.catch(error => error)
+  child.stderr!.resume()
+  const events: string[] = []
+  try {
+    for await (const line of createInterface({ input: child.stdout! })) {
+      const record = JSON.parse(line)
+      events.push(record.event)
+      assert.equal(record.v, 1)
+      assert.equal(record.seq, events.length)
+      assert.equal(record.mode, 'watch')
+      if (record.event === 'buildFinished') {
+        assert.equal(record.report.schemaVersion, 1)
+        assert.equal(record.report.success, true)
+      }
+      if (record.event === 'ready') {
+        assert.equal(record.origin, `http://127.0.0.1:${port}`)
+        assert.equal(record.buildId, 1)
+        const page = await fetch(record.origin)
+        assert.ok(page.ok)
+        const html = await page.text()
+        assert.match(html, /Updated/)
+        // The Pro fixture enables signing. The server must preserve
+        // those bytes, so readiness must agree with actual client injection.
+        assert.equal(record.liveReload, html.includes('/__pannonico/events'))
+        assert.equal(record.liveReload, EDITION !== 'pro')
+        child.kill('SIGTERM')
+      }
+      if (record.event === 'error') throw new Error(record.message)
+    }
+    assert.deepEqual(events, [
+      'buildStarted',
+      'buildFinished',
+      'ready',
+      'stopped',
+    ])
+    assert.equal((await completed).exitCode, 0)
+  } finally {
+    if (child.exitCode === null && !child.killed) child.kill('SIGTERM')
+    await observed
+  }
+}
+
 // Acceptance
 // -----------------------------------------------------------------------------
 // The installed scaffold checks every ancestor. Use the physical temp
@@ -139,6 +188,7 @@ try {
   assert.equal(info.capabilities['html-generation'], 1)
   assert.equal(info.capabilities['manual'], 2)
   assert.equal(info.capabilities['watch'], WASI ? undefined : 1)
+  assert.equal(info.capabilities['editor-events'], WASI ? undefined : 1)
   assert.equal(info.capabilities['dev-server'], WASI ? undefined : 1)
   assert.ok((await help('build')).stdout.length > 0)
   await scaffold({ root: leaf, min: true }, execution)
@@ -263,6 +313,7 @@ try {
       await observed
     }
     assert.equal((await completion).exitCode, 0)
+    await checkEditorWatch(root)
   }
 } finally {
   await rm(SCRATCH, { recursive: true, force: true })

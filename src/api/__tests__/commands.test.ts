@@ -387,6 +387,14 @@ describe('Expect watch to expose every applicable build and server flag', () => 
       'watch',
     )
   })
+  test.each([true, false])('when editorEvents is %s', editorEvents => {
+    expect(watch({ editorEvents })).toBe(SESSION)
+    expect(PROCESS.startProcess).toHaveBeenCalledExactlyOnceWith(
+      ['watch', `--editor-events=${editorEvents}`],
+      {},
+      editorEvents ? 'events' : 'watch',
+    )
+  })
   test('when server and build options are omitted', () => {
     expect(watch()).toBe(SESSION)
     expect(PROCESS.startProcess).toHaveBeenCalledExactlyOnceWith(
