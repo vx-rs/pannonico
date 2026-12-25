@@ -5,7 +5,7 @@ export { scaffold } from './api/scaffold.js'
 export { manual } from './api/manual.js'
 export { watch } from './api/watch.js'
 export { mcp } from './api/mcp.js'
-export { capabilities } from './api/capabilities.js'
+export { capabilities, readCapabilities } from './api/capabilities.js'
 export { version } from './api/version.js'
 export { help } from './api/help.js'
 export { PannonicoError } from './api/pannonico-error.js'
@@ -16,6 +16,7 @@ export type {
   ManualOptions,
   RootOptions,
   CapabilitiesOptions,
+  PannonicoCapabilities,
   HelpTopic,
   ExecutionOptions,
   PannonicoExit,

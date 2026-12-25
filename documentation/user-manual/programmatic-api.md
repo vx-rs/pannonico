@@ -33,9 +33,10 @@ before choosing a project because the function call starts the process.
 
 ## Results, failures, and execution context
 
-Finite functions wait for the process and its streams to close. When the
-command exits successfully, read `stdout` and `stderr` on the
-`PannonicoResult` for the captured UTF-8 text. When it exits with an error or
+Finite functions wait for the process and its streams to close.
+`readCapabilities()` returns parsed capability data. Other finite functions
+return a `PannonicoResult` with the captured UTF-8 `stdout` and `stderr`.
+When a command exits with an error or
 signal, catch `PannonicoError` and inspect `result` for the same output and
 the exit information. If Node fails to start the process, inspect `cause`.
 Your application decides how to handle the failure and whether to exit.
@@ -121,6 +122,29 @@ Its stdout contains the exact binary's textual capability list.
 `version(execution?)` returns version/edition/target output.
 `help(topic?, execution?)` accepts any `HelpTopic`: `build`, `watch`, `scaffold`,
 `manual`, `mcp`, `keys`, or `capabilities`; omit the topic for root help.
+
+## Check the installed binary
+
+The 0.10 API adds `readCapabilities(execution?)`. It runs the installed
+launcher with `capabilities --json` and returns a `Promise<PannonicoCapabilities>`.
+The query works outside a project.
+
+```ts
+import { readCapabilities } from 'pannonico'
+
+const { target, capabilities } = await readCapabilities()
+console.log(target)
+if (capabilities['watch'] === 1) console.log('Watch is available')
+if (capabilities['dev-server'] === 1) console.log('Serve is available')
+```
+
+The result identifies the response format (`schemaVersion: 1`), product
+`version`, display `edition` and actual `target`. A WASI fallback reports
+`wasip1-wasm`. Check only IDs and revisions your caller understands.
+The reader keeps new IDs, skips invalid individual revisions and rejects
+malformed JSON or an unsupported response format with `PannonicoError`.
+Inspect `error.result` for the original output. The CLI still checks each
+operation when it runs.
 
 ## Watch and MCP processes
 

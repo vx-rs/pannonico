@@ -78,6 +78,7 @@ pannonico build --dry-run # Validate the site without writing output
 pannonico build --minify  # Write the site to dist/ with compact HTML
 pannonico manual --eject  # Copy the installed manual to documentation/
 pannonico capabilities    # List features available in the selected binary
+pannonico capabilities --json  # Read feature revisions from a script
 ```
 
 [CLI reference and user manual]
@@ -128,10 +129,11 @@ const result = await build({ minify: true })
 process.stdout.write(result.stdout)
 ```
 
-The API runs the package's verified CLI and returns its exit status, stdout, and
+The build runs the package's verified CLI and returns its exit status, stdout, and
 stderr. Use `root` to select another site or `dryRun: true` to validate in CI.
 If the command exits with an error, `PannonicoError.result.stderr` contains its
-diagnostics. The API also exposes `scaffold`, `watch`, and `mcp`.  [Node.js API
+diagnostics. Use `await readCapabilities()` to check supported operations in the
+selected native or WASI binary. The API also exposes `scaffold`, `watch`, and `mcp`.  [Node.js API
 reference]
 
 ## Native compatibility and WASI fallback

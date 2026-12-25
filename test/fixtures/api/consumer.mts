@@ -25,13 +25,14 @@ import {
   manual,
   mcp,
   PannonicoError,
+  readCapabilities,
   scaffold,
   version,
   watch,
 } from 'pannonico'
 
 // Types
-import type { PannonicoProcess } from 'pannonico'
+import type { PannonicoCapabilities, PannonicoProcess } from 'pannonico'
 
 // Constants
 // -----------------------------------------------------------------------------
@@ -131,6 +132,14 @@ try {
   const execution = { cwd: SCRATCH }
   assert.ok((await version()).stdout.includes(`(${EDITION},`))
   assert.ok((await capabilities()).stdout.includes('html-generation'))
+  const info: PannonicoCapabilities = await readCapabilities(execution)
+  assert.equal(info.schemaVersion, 1)
+  assert.equal(info.edition, EDITION)
+  assert.equal(info.target === 'wasip1-wasm', WASI)
+  assert.equal(info.capabilities['html-generation'], 1)
+  assert.equal(info.capabilities['manual'], 2)
+  assert.equal(info.capabilities['watch'], WASI ? undefined : 1)
+  assert.equal(info.capabilities['dev-server'], WASI ? undefined : 1)
   assert.ok((await help('build')).stdout.length > 0)
   await scaffold({ root: leaf, min: true }, execution)
   await mkdir(path.join(root, 'pages'))

@@ -61,7 +61,8 @@ console.log(result.stdout)
 the build while leaving the output directory alone. Use `beautify: true` for
 readable HTML or `minify: true` for compact output. If the command fails,
 `PannonicoError.result` gives you the exit status and diagnostics.
-Other exports include `scaffold`, `manual`, `capabilities`, `version`, `help`,
+Use `readCapabilities()` to check individual feature revisions in the selected
+binary. Other exports include `scaffold`, `manual`, `capabilities`, `version`, `help`,
 `watch`, and `mcp`.
 
 See the [programmatic API manual](documentation/user-manual/programmatic-api.md)

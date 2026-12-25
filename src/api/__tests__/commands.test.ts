@@ -13,6 +13,7 @@ import {
   help,
   manual,
   mcp,
+  readCapabilities,
   scaffold,
   version,
   watch,
@@ -233,6 +234,64 @@ describe('Expect manual to expose ejection and help independently', () => {
       ['manual', `--help=${help}`],
       {},
     )
+  })
+})
+
+describe('Expect readCapabilities to reflect the selected executable', () => {
+  const identity = {
+    schemaVersion: 1,
+    version: '0.10.0',
+    edition: 'custom',
+    target: 'linux-amd64',
+  }
+
+  test('when a future ID and invalid revisions share a response', async () => {
+    const execution = { cwd: 'workspace' }
+    const capabilities = {
+      'dev-server': 1,
+      future: 2,
+      watch: 0,
+      mcp: '1',
+      invalid: 1.5,
+    }
+    PROCESS.runCommand.mockResolvedValueOnce({
+      ...RESULT,
+      stdout: JSON.stringify({ ...identity, capabilities }),
+    })
+    expect(await readCapabilities(execution)).toEqual({
+      ...identity,
+      capabilities: { 'dev-server': 1, future: 2 },
+    })
+    expect(PROCESS.runCommand).toHaveBeenCalledExactlyOnceWith(
+      ['capabilities', '--json'],
+      execution,
+    )
+  })
+
+  test.each([
+    'Edition: free',
+    'null',
+    JSON.stringify({
+      ...identity,
+      schemaVersion: 2,
+      capabilities: { watch: 1 },
+    }),
+    JSON.stringify({ ...identity, capabilities: [] }),
+    JSON.stringify({ capabilities: { watch: 1 } }),
+  ])('when the response cannot be interpreted (%s)', async stdout => {
+    const result = { ...RESULT, stdout }
+    PROCESS.runCommand.mockResolvedValueOnce(result)
+    await expect(readCapabilities()).rejects.toMatchObject({
+      name: 'PannonicoError',
+      result,
+    })
+  })
+
+  test('when the launcher rejects the request', async () => {
+    const error = new PannonicoError('unavailable', { ...RESULT, exitCode: 2 })
+    PROCESS.runCommand.mockRejectedValueOnce(error)
+    await expect(readCapabilities()).rejects.toBe(error)
+    expect(PROCESS.runCommand).toHaveBeenCalledTimes(1)
   })
 })
 

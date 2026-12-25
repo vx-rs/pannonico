@@ -98,7 +98,21 @@ export interface ManualOptions extends RootOptions {
   eject?: boolean
 }
 
-/** Capability discovery accepts only its existing help flag. */
+/** Effective feature revisions from the package's selected native or WASI binary. */
+export interface PannonicoCapabilities {
+  /** Version of the discovery response format. */
+  schemaVersion: 1
+  /** Product version reported by the executable. */
+  version: string
+  /** Display label. Use individual capability revisions to choose operations. */
+  edition: string
+  /** Actual OS and architecture, including wasip1-wasm on fallback. */
+  target: string
+  /** Available IDs only. An absent or invalid revision cannot enable an operation. */
+  capabilities: Readonly<Partial<Record<string, number>>>
+}
+
+/** Options for the human-readable capability command. */
 export interface CapabilitiesOptions {
   /** Display capability command help. */
   help?: boolean
